@@ -1,0 +1,44 @@
+{
+  "task": "Compare Tata Motora and Suzuki India financial performance and outlook.",
+  "companies": [
+    "Tata Motors",
+    "Mahindra & Mahindra"
+  ],
+  "ticker": [
+    "TMCV.BO",
+    "M&M-BL.NS"
+  ],
+  "financial_metrics": {
+    "TMCV.BO": {
+      "EBITDA": {
+        "latest": 621190000000.0,
+        "previous": 632930000000.0,
+        "change_pct": -1.85,
+        "year": "2025"
+      },
+      "Total Revenue": {
+        "latest": 4368210000000.0,
+        "previous": 4312120000000.0,
+        "change_pct": 1.3,
+        "year": "2025"
+      },
+      "Net Income": {
+        "latest": 229590000000.0,
+        "previous": 320450000000.0,
+        "change_pct": -28.35,
+        "year": "2025"
+      },
+      "Gross Profit": {
+        "latest": 1628500000000.0,
+        "previous": 1563590000000.0,
+        "change_pct": 4.15,
+        "year": "2025"
+      }
+    },
+    "M&M-BL.NS": {}
+  },
+  "news_sentiment": [],
+  "draft_report": "SUMMARY:\nTata Motors (TMCV.BO) shows mixed financial performance with revenue growth but declining profitability. Suzuki India (M&M-BL.NS) lacks financial data, limiting comparison.\n\nFINANCIAL COMPARISON:\n- **Tata Motors (TMCV.BO)**:\n  Revenue: \u20b94,368.21B (2025), +1.3% YoY.\n  Key Financial Insight: Gross profit rose 4.15%, but net income fell 28.35%, indicating cost pressures.\n- **Suzuki India (M&M-BL.NS)**: No financial data available.\n\nNEWS IMPACT:\nNo news data available for either company.\n\nSCORE (0\u2013100):\n- **Tata Motors**: 65 (Revenue growth offset by profit decline).\n- **Suzuki India**: N/A (No data).\n\nOUTLOOK:\n**Neutral** for Tata Motors (revenue growth but profitability concerns). **Uncertain** for Suzuki India (no data).\n\nCONFIDENCE:\n**Low** for Tata Motors (limited to one year\u2019s data). **None** for Suzuki India (missing data).",
+  "revision_count": 0,
+  "human_approved": false
+}

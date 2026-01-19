@@ -1,18 +1,20 @@
-from typing import TypedDict, List, Dict, Any
+from dataclasses import dataclass, field
+from typing import List, Dict, Any
 import logging
 
 logger = logging.getLogger(__name__)
 
-class AgentState(TypedDict):
+@dataclass
+class AgentState:
     task: str
-    companies: List[str] = []
-    ticker: List[str] = []
+    companies: List[str] = field(default_factory=list)
+    ticker: List[str] = field(default_factory=list)
 
     # Quantitative
-    financial_metrics: Dict[str, Any] = {}
+    financial_metrics: Dict[str, Any] = field(default_factory=dict)
 
     # Qualitative
-    news_sentiment: List[Dict[str,str]] = []
+    news_sentiment: List[Dict[str,str]] = field(default_factory=list)
 
     # Drafting
     draft_report: str = ""

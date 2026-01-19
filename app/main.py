@@ -26,13 +26,13 @@ async def main():
     if agent_jobs:
         await asyncio.gather(*agent_jobs)
 
-    before_state = await load_state(state_id)
-    print(before_state)
+    # before_state = await load_state(state_id)
+    # print(before_state)
 
     await Synthesizer().run(state_id)
 
     updated_state = await load_state(state_id)
-    print(updated_state)
+    print(updated_state["draft_report"])
 
 
 

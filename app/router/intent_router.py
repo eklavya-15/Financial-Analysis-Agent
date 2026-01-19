@@ -57,21 +57,21 @@ async def route(task:str, state_id:str) -> list[str]:
     resp:RouteAgentResponse = response.final_output
     print(resp)
 
-    # tickers = []
-    # mapping = {} 
+    tickers = []
+    mapping = {} 
 
-    # for company_name in resp.companies:
-    #     name_str = company_name.strip()
-    #     if name_str in mapping:
-    #         tickers.append(mapping[name_str])
-    #         continue
+    for company_name in resp.companies:
+        name_str = company_name.strip()
+        if name_str in mapping:
+            tickers.append(mapping[name_str])
+            continue
 
-    #     resolved = await resolve_ticker(name_str)  
-    #     mapping[name_str] = resolved
-    #     tickers.append(resolved)
+        resolved = await resolve_ticker(name_str)  
+        mapping[name_str] = resolved
+        tickers.append(resolved)
 
-    state["companies"] = ['Tata Motors', 'Mahindra & Mahindra']
-    state["ticker"] = ['TMCV.BO', 'M&M-BL.NS']
+    state["companies"] = resp.companies
+    state["ticker"] = tickers
     await save_state(state_id, state)
 
     return resp.agents
