@@ -1,26 +1,44 @@
-from app.mcp.client import mcp_client
 from app.state.store import load_state, save_state
 from app.utils.llm import chat
-import logging
 
-SYSTEM = "Summarize recent supply chain news with sentiment and date."
+SYSTEM = """
+You are a financial news extractor.
+
+For the given company, extract the most important recent news events.
+
+Rules:
+- Do NOT judge sentiment.
+- Do NOT give opinions.
+- Do NOT explain impact.
+- Only extract factual events with dates.
+
+Return ONLY JSON in this format:
+
+[
+  {
+    "date": "YYYY-MM-DD",
+    "headline": "...",
+    "event": "..."
+  }
+]
+"""
 
 class NewsAgent:
-    """News Analysis Agent."""
-
-    def __init__(self):
-        self.logger = logging.getLogger(__name__)
-
-    def run(state_id: str):
-        state = load_state(state_id)
+    async def run(self, state_id: str):
+        state = await load_state(state_id)
 
         news = []
-        for c in state["companies"]:
-            resp = chat(SYSTEM, f"News about {c}")
+
+        for company in state["companies"]:
+            resp = await chat(
+                SYSTEM,
+                f"Company: {company}\nExtract major financial and business news from the last 60 days."
+            )
+
             news.append({
-                "company": c,
-                "summary": resp.choices[0].message.content
+                "company": company,
+                "events": resp.choices[0].message.content
             })
 
         state["news_sentiment"] = news
-        save_state(state_id, state)
+        await save_state(state_id, state)

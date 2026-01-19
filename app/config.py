@@ -6,7 +6,6 @@ Loads environment variables and provides settings.
 import os
 from dataclasses import dataclass
 from typing import Optional
-import logging
 
 from dotenv import load_dotenv
 
@@ -34,8 +33,6 @@ class Config:
     def __init__(self):
         """Load configuration from environment variables."""
         load_dotenv()
-        self.logger = logging.getLogger(__name__)
-        self.logger.info("Loading configuration from environment variables")
 
         self.openai_api_key = os.getenv("OPENAI_API_KEY", "")
         self.db_type = os.getenv("DB_TYPE", "sqlite")
@@ -45,14 +42,10 @@ class Config:
         self.news_api_key = os.getenv("NEWS_API_KEY")
         self.log_level = os.getenv("LOG_LEVEL", "INFO")
         self.log_file = os.getenv("LOG_FILE", "./logs/agent.log")
-        self.logger.info(f"Log level set to {self.log_level}")
-        self.logger.info(f"Log file set to {self.log_file}")
 
         # Validate required settings
         if not self.openai_api_key:
-            self.logger.error("OPENAI_API_KEY is required")
             raise ValueError("OPENAI_API_KEY is required")
-        self.logger.info("Configuration loaded successfully")
 
     def __str__(self) -> str:
         """String representation of the configuration."""

@@ -1,30 +1,36 @@
 from openai import OpenAI
+from dotenv import load_dotenv
 import os
-import logging
 
-logger = logging.getLogger(__name__)
-logger.info("Initializing OpenAI client")
+load_dotenv()
 
 client = OpenAI(
-    api_key=os.getenv("GEMINI_API_KEY"),
-    base_url="https://generativelanguage.googleapis.com/v1beta/openai/"
+ base_url="https://openrouter.ai/api/v1",
+ api_key=os.getenv("OPENROUTER_API_KEY")
 )
-logger.info("OpenAI client initialized successfully")
 
-def chat(system: str, user: str, tools=None, structured_output=None):
-    logger.info("Creating chat completion")
-    logger.info(f"System prompt: {system[:50]}...")  # Log first 50 chars of system prompt
-    logger.info(f"User message: {user[:50]}...")  # Log first 50 chars of user message
-    
-    response = client.chat.completions.create(
-        model="gemini-3-flash-preview",
-        messages=[
-            {"role": "system", "content": system},
-            {"role": "user", "content": user},
-        ],
-        tools=tools,
-        response_format=structured_output
-    )
-    
-    logger.info("Chat completion created successfully")
+MODEL="mistralai/devstral-2512:free"
+
+async def chat(system: str, user: str, tools=None, structured_output=None):
+
+    if structured_output:
+        response = client.chat.completions.parse(
+            model=MODEL,
+            messages=[
+                {"role": "system", "content": system},
+                {"role": "user", "content": user},
+            ],
+            tools=tools if tools else [],
+            response_format=structured_output
+        )
+    else:
+        response = client.chat.completions.create(
+            model=MODEL,
+            messages=[
+                {"role": "system", "content": system},
+                {"role": "user", "content": user},
+            ],
+            tools=tools if tools else []
+        )
+
     return response

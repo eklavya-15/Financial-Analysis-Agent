@@ -1,31 +1,19 @@
 from app.state.store import load_state, save_state
-from app.utils.llm import chat
-import logging
+from app.utils.quant_data.fetch_ticker_data import get_balance_sheet
+from app.utils.excel_export import save_balance_sheet_to_excel
 
-SYSTEM_PROMPT = "Summarize recent supply chain news with sentiment and date."
 
 class QuantAgent:
-    """ Quant Analysis Agent """
-    def __init__(self):
-        self.logger = logging.getLogger(__name__)
+    async def run(self, state_id: str):
+        state = await load_state(state_id)
 
-    def run(state_id: str):
-        logger = logging.getLogger(__name__)
-        logger.info("Starting QuantAgent run")
-        state = load_state(state_id)
-        logger.info(f"Loaded state for state_id: {state_id}")
+        metrics = {}
 
-        news = []
-        for c in state["companies"]:
-            logger.info(f"Processing company: {c}")
-            resp = chat(SYSTEM_PROMPT, f"News about {c}")
-            news.append({
-                "company": c,
-                "summary": resp.choices[0].message.content
-            })
-            logger.info(f"Processed company: {c}")
+        for ticker in state["ticker"]:
+            normalised_data_bs = await get_balance_sheet(ticker, 2024)
+            metrics[ticker] = normalised_data_bs
 
-        state["news_sentiment"] = news
-        logger.info("Saving state with news sentiment")
-        save_state(state_id, state)
-        logger.info("QuantAgent run completed")
+            # path = save_balance_sheet_to_excel(company, bs)
+
+        state["financial_metrics"] = metrics
+        await save_state(state_id, state)

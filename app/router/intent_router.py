@@ -1,29 +1,78 @@
-from app.utils.llm import chat
+from openai import OpenAI
+from agents import Agent, Runner, function_tool, trace
 from pydantic import BaseModel
 from typing import List
-import json
-import logging
+import httpx
+from app.state.store import load_state, save_state
 
-class Route_response(BaseModel):
+class RouteAgentResponse(BaseModel):
     agents: List[str]
     companies: List[str]
 
+async def resolve_ticker(company: str) -> str:
+    url = "https://query2.finance.yahoo.com/v1/finance/search"
+    params = {"q": company, "quotesCount": 1}
+    headers = {
+        "User-Agent": "Mozilla/5.0",
+        "Accept": "application/json",
+        "Referer": "https://finance.yahoo.com/"
+    }
 
-SYSTEM_PROMPT = """
-You are a task router.
-Given a user query, decide which agents are required and List all the involved companies
-Return a JSON string with possible values:
-["quant", "news"]
+    try:
+        async with httpx.AsyncClient(headers=headers, timeout=10) as client:
+            r = await client.get(url, params=params)
+            r.raise_for_status()
+            data = r.json()
+            return data["quotes"][0]["symbol"]
+    except Exception:
+        # Critical: NEVER raise → return fallback
+        return company.upper()
+
+
+INSTRUCTIONS = """
+    You are an intent routing agent for a financial analysis system.
+
+    Your job is to:
+    1. Decide which specialized agents are required to answer the user's query.
+    2. Extract company names mentioned in the query.
+
+    ALLOWED AGENTS: "quant", "news"
+
+    Return Allowed Agents and Company names.
 """
 
-def route(task:str) -> list[str]:
-    logger = logging.getLogger(__name__)
-    logger.info("Routing task to appropriate agents")
-    logger.info(f"Task: {task}")
-    response = chat(SYSTEM_PROMPT,task,structured_output=Route_response)
-    logger.info("Received response from LLM")
-    agents = json.loads(response.choices[0].message.content)
-    logger.info(f"Agents to execute: {agents}")
-    return agents
+router_agent = Agent(
+    name="Router_Agent",
+    instructions=INSTRUCTIONS,
+    output_type=RouteAgentResponse,
+    model='gpt-4o-mini',
+)
 
-# Example: ["quant", "news"]
+async def route(task:str, state_id:str) -> list[str]:
+    state = await load_state(state_id)
+
+    with trace("Router Agent"):
+        response = await Runner.run(router_agent, task, max_turns=3)
+    
+    resp:RouteAgentResponse = response.final_output
+    print(resp)
+
+    # tickers = []
+    # mapping = {} 
+
+    # for company_name in resp.companies:
+    #     name_str = company_name.strip()
+    #     if name_str in mapping:
+    #         tickers.append(mapping[name_str])
+    #         continue
+
+    #     resolved = await resolve_ticker(name_str)  
+    #     mapping[name_str] = resolved
+    #     tickers.append(resolved)
+
+    state["companies"] = ['Tata Motors', 'Mahindra & Mahindra']
+    state["ticker"] = ['TMCV.BO', 'M&M-BL.NS']
+    await save_state(state_id, state)
+
+    return resp.agents
+
