@@ -1,0 +1,2 @@
+# app/stream.py
+streams = {}

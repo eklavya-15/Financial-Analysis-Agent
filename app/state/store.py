@@ -4,7 +4,7 @@ from app.state.schema import AgentState
 from dataclasses import asdict
 import logging
 
-STATE_DIR = Path("state")
+STATE_DIR = Path("temp_states")
 STATE_DIR.mkdir(exist_ok=True)
 logger = logging.getLogger(__name__)
 

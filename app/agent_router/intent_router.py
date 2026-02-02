@@ -72,6 +72,7 @@ async def route(task:str, state_id:str) -> list[str]:
 
     state["companies"] = resp.companies
     state["ticker"] = tickers
+    print(mapping)
     await save_state(state_id, state)
 
     return resp.agents

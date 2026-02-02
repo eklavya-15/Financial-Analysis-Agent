@@ -73,3 +73,11 @@ Thumbs.db
 # ==============================
 .tmp/
 .cache/
+
+
+frontend.html
+notes.md
+*.png
+img_*.jpg
+test/
+temp_states/

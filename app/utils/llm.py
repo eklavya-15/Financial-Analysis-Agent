@@ -1,15 +1,28 @@
+import os
+
+# Hide Together SDK banner
+os.environ["TOGETHER_NO_BANNER"] = "1"
+
 from openai import OpenAI
 from dotenv import load_dotenv
-import os
+from together import Together
 
 load_dotenv()
 
-client = OpenAI(
- base_url="https://openrouter.ai/api/v1",
- api_key=os.getenv("OPENROUTER_API_KEY")
-)
+# client = OpenAI(
+#  base_url="https://openrouter.ai/api/v1",
+#  api_key=os.getenv("OPENROUTER_API_KEY")
+# )
 
-MODEL="mistralai/devstral-2512:free"
+# client = OpenAI(
+# api_key=os.getenv("GEMINI_API_KEY"),
+# base_url="https://generativelanguage.googleapis.com/v1beta/openai/"
+# )
+
+client = Together()
+
+MODEL_OPTIONS=["mistralai/devstral-2512:free", "gemini-3-flash-preview","openai/gpt-oss-120b","moonshotai/Kimi-K2-Thinking"]
+MODEL=MODEL_OPTIONS[2]
 
 async def chat(system: str, user: str, tools=None, structured_output=None):
 

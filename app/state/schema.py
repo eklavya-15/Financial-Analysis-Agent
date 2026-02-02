@@ -6,6 +6,7 @@ logger = logging.getLogger(__name__)
 
 @dataclass
 class AgentState:
+    state: str
     task: str
     companies: List[str] = field(default_factory=list)
     ticker: List[str] = field(default_factory=list)
@@ -14,7 +15,7 @@ class AgentState:
     financial_metrics: Dict[str, Any] = field(default_factory=dict)
 
     # Qualitative
-    news_sentiment: List[Dict[str,str]] = field(default_factory=list)
+    news_sentiment: List[Dict[str, Any]] = field(default_factory=list)
 
     # Drafting
     draft_report: str = ""
