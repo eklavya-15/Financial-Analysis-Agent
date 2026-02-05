@@ -31,6 +31,7 @@ async def resolve_ticker(company: str) -> str:
 
 INSTRUCTIONS = """
     You are an intent routing agent for a financial analysis system.
+    Always have both the agents.
 
     Your job is to:
     1. Decide which specialized agents are required to answer the user's query.
@@ -51,8 +52,7 @@ router_agent = Agent(
 async def route(task:str, state_id:str) -> list[str]:
     state = await load_state(state_id)
 
-    with trace("Router Agent"):
-        response = await Runner.run(router_agent, task, max_turns=3)
+    response = await Runner.run(router_agent, task, max_turns=3)
     
     resp:RouteAgentResponse = response.final_output
     print(resp)
@@ -70,9 +70,9 @@ async def route(task:str, state_id:str) -> list[str]:
         mapping[name_str] = resolved
         tickers.append(resolved)
 
-    state["companies"] = resp.companies
-    state["ticker"] = tickers
-    print(mapping)
+    state.companies = resp.companies
+    state.ticker = tickers
+    # print(mapping)
     await save_state(state_id, state)
 
     return resp.agents

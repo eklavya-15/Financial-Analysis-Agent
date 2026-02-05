@@ -1,4 +1,4 @@
-import os
+import os, asyncio
 
 # Hide Together SDK banner
 os.environ["TOGETHER_NO_BANNER"] = "1"
@@ -25,25 +25,26 @@ MODEL_OPTIONS=["mistralai/devstral-2512:free", "gemini-3-flash-preview","openai/
 MODEL=MODEL_OPTIONS[2]
 
 async def chat(system: str, user: str, tools=None, structured_output=None):
-
-    if structured_output:
-        response = client.chat.completions.parse(
-            model=MODEL,
-            messages=[
-                {"role": "system", "content": system},
-                {"role": "user", "content": user},
-            ],
-            tools=tools if tools else [],
-            response_format=structured_output
-        )
-    else:
-        response = client.chat.completions.create(
-            model=MODEL,
-            messages=[
-                {"role": "system", "content": system},
-                {"role": "user", "content": user},
-            ],
-            tools=tools if tools else []
-        )
-
-    return response
+    
+    def _call():
+        if structured_output:
+            return client.chat.completions.parse(
+                model=MODEL,
+                messages=[
+                    {"role": "system", "content": system},
+                    {"role": "user", "content": user},
+                ],
+                tools=tools if tools else [],
+                response_format=structured_output
+            )
+        else:
+            return client.chat.completions.create(
+                model=MODEL,
+                messages=[
+                    {"role": "system", "content": system},
+                    {"role": "user", "content": user},
+                ],
+                tools=tools if tools else []
+            )
+    
+    return await asyncio.to_thread(_call)

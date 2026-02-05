@@ -7,14 +7,15 @@ class QuantAgent:
 
         metrics = {}
 
-        for ticker in state["ticker"]:
-            final_data = analyze_company(ticker)
+        for ticker in state.ticker:
+            final_data = await analyze_company(ticker)
             metrics[ticker] = final_data
 
         if not metrics:
             metrics = {"error": "No financial data found."}
         else:
+            print(metrics)
             print("Financial Agent completed successfully.")
 
-        state["financial_metrics"] = metrics
+        state.financial_metrics = metrics
         await save_state(state_id, state)

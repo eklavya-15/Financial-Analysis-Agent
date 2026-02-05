@@ -1,6 +1,9 @@
 import yfinance as yf
 import pandas as pd
 from .yahoo_ticker_data_normalizer import QuantDataNormalizer
+import pandas as pd
+from functools import lru_cache
+import asyncio
 
 def analyze_gross_margin(income: pd.DataFrame) -> dict:
     """Returns gross margin analysis (LLM-safe)."""
@@ -212,8 +215,8 @@ def analyze_fcf_margin(cf: pd.DataFrame, income: pd.DataFrame) -> dict:
         )
     }
 
-
-def analyze_company(ticker_symbol: str) -> dict:
+@lru_cache(maxsize=128)
+def analyze_company_sync(ticker_symbol: str) -> dict:
     """Runs financial analysis + fetches news."""
 
     # Fetch data once
@@ -259,4 +262,6 @@ def analyze_company(ticker_symbol: str) -> dict:
     }
 
 
+async def analyze_company(ticker_symbol: str) -> dict:
+    return await asyncio.to_thread(analyze_company_sync, ticker_symbol)
 

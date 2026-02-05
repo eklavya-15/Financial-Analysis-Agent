@@ -10,7 +10,7 @@ class Synthesizer:
             You are a senior financial analyst.
 
             User Query:
-            {state["task"]}
+            {state.task}
 
             Rules:
             - Use ONLY the provided JSON data.
@@ -49,10 +49,10 @@ class Synthesizer:
         resp = await chat(
             SYSTEM,
             json.dumps({
-                "financials": state["financial_metrics"],
-                "news": state["news_sentiment"]
+                "financials": state.financial_metrics,
+                "news": state.news_sentiment
             })
         )
         print("Synthesizer ran successfully.")
-        state["draft_report"] = resp.choices[0].message.content
+        state.draft_report = resp.choices[0].message.content
         await save_state(state_id, state)

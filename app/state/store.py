@@ -1,21 +1,14 @@
-import json
-from pathlib import Path
+from app.state.memory import STATE
 from app.state.schema import AgentState
-from dataclasses import asdict
-import logging
 
-STATE_DIR = Path("temp_states")
-STATE_DIR.mkdir(exist_ok=True)
-logger = logging.getLogger(__name__)
+async def save_state(state_id: str, state: AgentState):
+    """Save state to memory only"""
+    STATE[state_id] = state
 
-async def save_state(state_id: str, state):
-    with open(STATE_DIR / f"{state_id}.json", "w") as f:
-        if isinstance(state, AgentState):
-            json.dump(asdict(state), f, indent=2)
-        else:
-            json.dump(state, f, indent=2)
+async def load_state(state_id: str) -> AgentState | None:
+    """Load state from memory"""
+    return STATE.get(state_id)
 
-async def load_state(state_id: str):
-    with open(STATE_DIR / f"{state_id}.json") as f:
-        state = json.load(f)
-    return state
+def delete_state(state_id: str):
+    """Clean up state when job is done"""
+    STATE.pop(state_id, None)

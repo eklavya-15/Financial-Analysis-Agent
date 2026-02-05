@@ -1,10 +1,11 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 import uuid, asyncio, json
-from app.api.api import run_agent_job
+from app.api.routes.runner import run_agent_job
 from app.state.store import load_state
 from app.stream import streams
 from fastapi.responses import StreamingResponse
+from fastapi import WebSocket, WebSocketDisconnect
 
 app = FastAPI()
 
@@ -52,7 +53,8 @@ async def stream(job_id: str):
     async def event_generator():
         while True:
             data = await queue.get()
-            yield f"data: {json.dumps(data)}\n\n"
+            yield (f"data: {json.dumps(data)}\n\n").encode("utf-8")
+            await asyncio.sleep(0)
 
             if data.get("type") == "done":
                 break
@@ -66,3 +68,39 @@ async def stream(job_id: str):
             "X-Accel-Buffering": "no",  
         }
     )
+
+# Backend - add a small wait for queue creation
+@app.websocket("/ws/{job_id}")
+async def websocket_endpoint(ws: WebSocket, job_id: str):
+    await ws.accept()
+
+    # Wait for queue to be created (with timeout)
+    max_wait = 5  # seconds
+    waited = 0
+    while job_id not in streams and waited < max_wait:
+        await asyncio.sleep(0.1)
+        waited += 0.1
+
+    if job_id not in streams:
+        await ws.send_json({
+            "type": "error",
+            "message": "Job not found or timed out"
+        })
+        await ws.close()
+        return
+
+    queue = streams[job_id]
+
+    try:
+        while True:
+            msg = await queue.get()
+            await ws.send_json(msg)
+
+            if msg.get("type") == "done":
+                break
+    except WebSocketDisconnect:
+        pass
+    finally:
+        # Cleanup
+        streams.pop(job_id, None)
+
