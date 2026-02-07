@@ -1,11 +1,14 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 import uuid, asyncio, json
+from pathlib import Path
 from app.api.routes.runner import run_agent_job
 from app.state.store import load_state
 from app.stream import streams
 from fastapi.responses import StreamingResponse
 from fastapi import WebSocket, WebSocketDisconnect
+
+TEMP_STATES_DIR = Path("temp_states")
 
 app = FastAPI()
 
@@ -30,18 +33,25 @@ async def run(query: str):
     return {"job_id": state_id}
 
 
-@app.get("/state/{job_id}")
-async def get_state(job_id: str):
-    return await load_state(job_id)
-
-
 @app.get("/report/{job_id}")
 async def get_report(job_id: str):
     state = await load_state(job_id)
+    if state is None:
+        return {"job_id": job_id, "draft_report": ""}
     return {
         "job_id": job_id,
-        "draft_report": state.get("draft_report", "")
+        "draft_report": state.draft_report
     }
+
+
+@app.get("/state/{job_id}")
+async def get_temp_state(job_id: str):
+    """Get final persisted state from temp_states directory"""
+    state_file = TEMP_STATES_DIR / f"{job_id}.json"
+    if state_file.exists():
+        with open(state_file, "r") as f:
+            return json.load(f)
+    return {"error": "State not found"}
 
 
 @app.get("/stream/{job_id}")
