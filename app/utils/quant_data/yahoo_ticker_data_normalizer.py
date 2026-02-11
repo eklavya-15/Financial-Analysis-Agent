@@ -1,5 +1,4 @@
 # app/utils/normalizer.py
-import pandas as pd
 from typing import Dict, Any, List
 
 class QuantDataNormalizer:
@@ -37,6 +36,13 @@ class QuantDataNormalizer:
 
     @staticmethod
     def _clean_number(raw_value: Any) -> float | None:
+        """Cleans and converts raw string numbers to float. Handles suffixes like K, M, B, T."""
+        try:
+            import pandas as pd
+        except ImportError as e:
+            raise RuntimeError(
+                "Install locally with: pip install yfinance pandas"
+            ) from e        
         if pd.isna(raw_value) or raw_value == "" or raw_value == "-": return None
         if isinstance(raw_value, (int, float)): return float(raw_value)
         s = str(raw_value).strip().upper().replace('$', '').replace(',', '').replace(' ', '')

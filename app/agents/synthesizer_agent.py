@@ -1,7 +1,6 @@
 from dataclasses import asdict
 from app.state.store import load_state, save_state
 from app.utils.report_structured_ouptut import generate_structured_report
-from app.utils.llm import chat
 import json
 
 SCHEMA_HINT = {
