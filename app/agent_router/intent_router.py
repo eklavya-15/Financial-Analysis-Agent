@@ -1,4 +1,3 @@
-from openai import OpenAI
 from agents import Agent, Runner, function_tool, trace
 from pydantic import BaseModel
 from typing import List
@@ -51,6 +50,7 @@ router_agent = Agent(
 
 async def route(task:str, state_id:str) -> list[str]:
     state = await load_state(state_id)
+    ctx = state.conversation_context
 
     response = await Runner.run(router_agent, task, max_turns=3)
     
@@ -72,6 +72,8 @@ async def route(task:str, state_id:str) -> list[str]:
 
     state.companies = resp.companies
     state.ticker = tickers
+
+    state.conversation_context["companies"] = state.companies
     # print(mapping)
     await save_state(state_id, state)
 

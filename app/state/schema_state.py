@@ -1,8 +1,6 @@
 from dataclasses import dataclass, field
 from typing import List, Dict, Any
-import logging
-
-logger = logging.getLogger(__name__)
+from app.state.schema_report import ReportSchema
 
 @dataclass
 class AgentState:
@@ -15,12 +13,18 @@ class AgentState:
     financial_metrics: Dict[str, Any] = field(default_factory=dict)
 
     # Qualitative
-    news_sentiment: List[Dict[str, Any]] = field(default_factory=list)
+    news_events: List[Dict[str, Any]] = field(default_factory=list)
 
     # Drafting
-    draft_report: str = ""
+    draft_report: ReportSchema | None = None
 
-    # Control
-    revision_count: int = 0
-    human_approved: bool = False
+   # Conversation context for LLM
+    conversation_context: Dict[str, Any] = field(default_factory=dict)
+
+   # Conversation Memory
+    conversation_memory: str = ""
+
+
+    
+
 

@@ -4,12 +4,13 @@ from app.utils.quant_data.quant_function import analyze_company
 class QuantAgent:
     async def run(self, state_id: str):
         state = await load_state(state_id)
-
+        ctx = state.conversation_context
         metrics = {}
 
         for ticker in state.ticker:
             final_data = await analyze_company(ticker)
             metrics[ticker] = final_data
+            ctx["financial_metrics"][ticker] = final_data
 
         if not metrics:
             metrics = {"error": "No financial data found."}

@@ -6,7 +6,8 @@ from app.utils.news_filter.finnub_news_filter import get_filtered_company_events
 class NewsAgent:
     async def run(self, state_id: str):
         state = await load_state(state_id)
-
+        ctx = state.conversation_context
+        
         tickers = state.ticker  
 
         async def fetch_for_ticker(ticker: str):
@@ -26,14 +27,15 @@ class NewsAgent:
         )
 
         # Filter out failures
-        news = []
+        all_ticker_news = []
         for result in news_results:
             if isinstance(result, Exception):
                 print("News fetch error:", result)
                 continue
-            news.append(result)
+            all_ticker_news.append(result)
 
-        state.news_sentiment = news
+        state.news_events = all_ticker_news
+        ctx["news_events"] = all_ticker_news
         await save_state(state_id, state)
 
-        print(f"NewsAgent completed. {len(news)} companies processed.")
+        print(f"NewsAgent completed. {len(all_ticker_news)} companies processed.")

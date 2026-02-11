@@ -1,9 +1,11 @@
+from datetime import date
 from app.agents.quant_agent import QuantAgent
 from app.agents.news_agent import NewsAgent
 from app.agents.synthesizer_agent import Synthesizer
 from app.agent_router.intent_router import route
-from app.state.schema import AgentState
-from app.state.persist import persist_state
+from app.state.persist_report import persist_report
+from app.state.schema_state import AgentState
+from app.state.persist_state import save_persist_state_disk
 from app.state.store import save_state, load_state, delete_state
 import asyncio
 from app.stream import streams
@@ -11,6 +13,17 @@ from app.stream import streams
 async def run_agent_job_nostream(state_id: str, query: str):
     # Initialize state
     state = AgentState(task=query,state="initialized")
+    state.conversation_context = {
+        "meta": {
+            "generated_at": date.today(),
+            "scope": "US equities",
+            "data_freshness_days": 180
+        },
+        "companies": {},
+        "financial_metrics": {},
+        "news_events": {},
+        "analyst_judgements": {}
+    }
     await save_state(state_id, state)
 
     # Routing
@@ -32,79 +45,11 @@ async def run_agent_job_nostream(state_id: str, query: str):
 
     # Finalize
     state = await load_state(state_id)
-    state["status"] = "done"
-    await save_state(state_id, state)
-
-async def run_agent_job_org(state_id: str, query: str):
-        
-    queue = streams.get(state_id)
-
-    # Initialize state
-    state = AgentState(task=query, state="initialized")
-    await save_state(state_id, state)
-    await queue.put({
-        "type": "status",
-        "stage": "init",
-        "message": "Job initialized"
-    })
-    await asyncio.sleep(1)
-
-    # Routing
-    await queue.put({
-        "type": "status",
-        "stage": "routing",
-        "message": "Routing query to agents"
-    })
-    tasks = await route(query, state_id)
-    await asyncio.sleep(1)
-
-    agent_jobs = []
-
-    if "quant" in tasks:
-        await queue.put({
-            "type": "agent_start",
-            "agent": "quant",
-            "message": "Quant agent started"
-        })
-        # agent_jobs.append(QuantAgent().run(state_id))
-        await asyncio.sleep(1)
-
-    if "news" in tasks:
-        await queue.put({
-            "type": "agent_start",
-            "agent": "news",
-            "message": "News agent started"
-        })
-        agent_jobs.append(NewsAgent().run(state_id))
-        await asyncio.sleep(1)
-
-    if agent_jobs:
-        await asyncio.gather(*agent_jobs)
-
-    await queue.put({
-        "type": "status",
-        "stage": "synthesis",
-        "message": "Synthesizing final report"
-    })
-    await asyncio.sleep(0.5)
-
-    # Synthesis
-    await Synthesizer().run(state_id)
-    await queue.put({
-        "type": "status",
-        "stage": "finalizing",
-        "message": "Finalizing job"
-    })
-
-    # Finalize
-    state = await load_state(state_id)
     state.status = "done"
     await save_state(state_id, state)
-
-    await queue.put({
-        "type": "done",
-        "message": f"Report generation completed \n\n\n{state.draft_report[:500]}..."  # Send a preview of the report in the message
-    })
+    
+    await save_persist_state_disk(state_id, state)              # full internal state
+    await persist_report(state_id, state.draft_report) # clean product output
 
 async def run_agent_job(state_id: str, query: str):
     queue = streams.get(state_id)
@@ -116,6 +61,18 @@ async def run_agent_job(state_id: str, query: str):
     try:
         # Initialize
         state = AgentState(task=query, state="initialized")
+        state.conversation_context = {
+            "meta": {
+                "generated_at": date.today(),
+                "scope": "US equities",
+                "data_freshness_days": 180
+            },
+            "companies": {},
+            "financial_metrics": {},
+            "news_events": {},
+            "analyst_judgements": {}
+        }
+
         await save_state(state_id, state)
         await queue.put({"type": "status", "stage": "init", "message": "Job initialized"})
         await asyncio.sleep(0.5)
@@ -155,12 +112,14 @@ async def run_agent_job(state_id: str, query: str):
         await queue.put({
             "type": "result",
             "stage": "completed",
-            "message": f"Report completed {draft_report[:500]}...",  
+            "message": f"Report completed",  
         })
 
         await queue.put({"type": "done", "message": "Job finished"})
 
-        await persist_state(state_id, state)
+        await save_persist_state_disk(state_id, state)              # full internal state
+        await persist_report(state_id, state.draft_report) # clean product output
+
         
     except Exception as e:
         print(f"Error: {e}")
