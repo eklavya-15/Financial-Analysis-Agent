@@ -1,4 +1,3 @@
-from agents import Agent, Runner, function_tool, trace
 from pydantic import BaseModel
 from typing import List
 import httpx
@@ -7,6 +6,20 @@ from app.state.store import load_state, save_state
 class RouteAgentResponse(BaseModel):
     agents: List[str]
     companies: List[str]
+
+def get_router_agent():
+    from agents import Agent
+
+    return Agent(
+        name="Router_Agent",
+        instructions=INSTRUCTIONS,
+        output_type=RouteAgentResponse,
+        model="gpt-4o-mini",
+    )
+
+def get_runner():
+    from agents import Runner
+    return Runner
 
 async def resolve_ticker(company: str) -> str:
     url = "https://query2.finance.yahoo.com/v1/finance/search"
@@ -41,12 +54,8 @@ INSTRUCTIONS = """
     Return Allowed Agents and Company names.
 """
 
-router_agent = Agent(
-    name="Router_Agent",
-    instructions=INSTRUCTIONS,
-    output_type=RouteAgentResponse,
-    model='gpt-4o-mini',
-)
+router_agent = get_router_agent()
+Runner = get_runner()
 
 async def route(task:str, state_id:str) -> list[str]:
     state = await load_state(state_id)

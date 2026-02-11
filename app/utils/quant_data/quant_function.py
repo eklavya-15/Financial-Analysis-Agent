@@ -1,11 +1,31 @@
-import yfinance as yf
-import pandas as pd
 from .yahoo_ticker_data_normalizer import QuantDataNormalizer
-import pandas as pd
 from functools import lru_cache
 import asyncio
+from typing import TYPE_CHECKING
 
-def analyze_gross_margin(income: pd.DataFrame) -> dict:
+if TYPE_CHECKING:
+    import pandas as pd
+
+_pd = None
+_yf = None
+
+def _load_quant_libs():
+    global _pd, _yf
+    if _pd is None or _yf is None:
+        try:
+            import pandas as pd
+            import yfinance as yf
+        except ImportError as e:
+            raise RuntimeError(
+                "Quant analysis dependencies are not installed. "
+                "Install locally with: pip install pandas yfinance"
+            ) from e
+        _pd = pd
+        _yf = yf
+    return _pd, _yf
+
+
+def analyze_gross_margin(income: "pd.DataFrame") -> dict:
     """Returns gross margin analysis (LLM-safe)."""
     
     required_rows = ["Total Revenue", "Gross Profit"]
@@ -45,7 +65,7 @@ def analyze_gross_margin(income: pd.DataFrame) -> dict:
     }
 
 
-def analyze_revenue_growth(income: pd.DataFrame) -> dict:
+def analyze_revenue_growth(income: "pd.DataFrame") -> dict:
 
     if "Total Revenue" not in income.index or income.shape[1] < 5:
         return {"error": "Insufficient revenue data"}
@@ -80,7 +100,7 @@ def analyze_revenue_growth(income: pd.DataFrame) -> dict:
     }
 
 
-def analyze_net_income_growth(income: pd.DataFrame) -> dict:
+def analyze_net_income_growth(income: "pd.DataFrame") -> dict:
 
     if "Net Income" not in income.index or income.shape[1] < 5:
         return {"error": "Insufficient net income data"}
@@ -115,7 +135,7 @@ def analyze_net_income_growth(income: pd.DataFrame) -> dict:
     }
 
 
-def analyze_operating_margin(income: pd.DataFrame) -> dict:
+def analyze_operating_margin(income: "pd.DataFrame") -> dict:
 
     required = ["Total Revenue", "Operating Income"]
     if not all(r in income.index for r in required) or income.shape[1] < 2:
@@ -150,7 +170,7 @@ def analyze_operating_margin(income: pd.DataFrame) -> dict:
     }
 
 
-def analyze_profitability_ratios(ticker: yf.Ticker) -> dict:
+def analyze_profitability_ratios(ticker) -> dict:
     info = ticker.info
 
     roe = info.get('returnOnEquity')
@@ -169,7 +189,7 @@ def analyze_profitability_ratios(ticker: yf.Ticker) -> dict:
     }
 
 
-def analyze_fcf_margin(cf: pd.DataFrame, income: pd.DataFrame) -> dict:
+def analyze_fcf_margin(cf: "pd.DataFrame", income: "pd.DataFrame") -> dict:
     required_cf = ["Free Cash Flow"]
     required_income = ["Total Revenue"]
 
@@ -219,6 +239,8 @@ def analyze_fcf_margin(cf: pd.DataFrame, income: pd.DataFrame) -> dict:
 def analyze_company_sync(ticker_symbol: str) -> dict:
     """Runs financial analysis + fetches news."""
 
+    pd, yf = _load_quant_libs()
+    
     # Fetch data once
     ticker = yf.Ticker(ticker_symbol)
     income_raw = ticker.quarterly_financials
