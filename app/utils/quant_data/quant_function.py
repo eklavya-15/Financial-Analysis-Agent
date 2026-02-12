@@ -1,4 +1,3 @@
-from .yahoo_ticker_data_normalizer import QuantDataNormalizer
 from functools import lru_cache
 import asyncio
 from typing import TYPE_CHECKING

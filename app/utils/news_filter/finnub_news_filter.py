@@ -1,9 +1,27 @@
-import aiohttp, asyncio, os
+import asyncio
+import os
 from datetime import datetime, timedelta
-from typing import List, Dict
+from typing import List, Dict, TYPE_CHECKING
 from dotenv import load_dotenv
 
 load_dotenv()
+
+if TYPE_CHECKING:
+    import aiohttp
+_aiohttp = None
+
+def _load_aiohttp():
+    global _aiohttp
+    if _aiohttp is None:
+        try:
+            import aiohttp
+        except ImportError as e:
+            raise RuntimeError(
+                "News agent dependencies are not installed. "
+                "Install locally with: pip install aiohttp"
+            ) from e
+        _aiohttp = aiohttp
+    return _aiohttp
 
 FINNHUB_API_KEY = os.getenv("FINNHUB_API_KEY")
 FINNHUB_URL = "https://finnhub.io/api/v1/company-news"
@@ -34,7 +52,7 @@ TRUSTED_SOURCES = {
 # ===============================
 
 async def fetch_finnhub_news(
-    session: aiohttp.ClientSession,
+    session,
     ticker: str
 ) -> List[Dict]:
     to_date = datetime.utcnow().date()
@@ -131,18 +149,17 @@ async def get_filtered_company_events(
     *,
     keep_alive_delay: float | None = None
 ) -> List[Dict]:
+    aiohttp = _load_aiohttp()
+
     async with aiohttp.ClientSession() as session:
         raw_news = await fetch_finnhub_news(session, ticker)
 
-        # Optional delay to keep websocket alive
         if keep_alive_delay:
             await asyncio.sleep(keep_alive_delay)
 
-    # Filtering pipeline
     news = filter_by_time(raw_news)
     news = filter_by_category(news)
     news = filter_by_keywords(news)
-    # news = filter_by_source(news)   # enable if you want stricter filtering
     news = deduplicate(news)
 
     events = []
@@ -159,6 +176,7 @@ async def get_filtered_company_events(
         })
 
     return events
+
 
 # ===============================
 # MANUAL TEST
