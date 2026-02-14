@@ -4,22 +4,14 @@ version = "0.1.0"
 description = "Financial analysis backend"
 readme = "README.md"
 requires-python = ">=3.10,<3.13"
-
 dependencies = [
     "fastapi>=0.128.0",
+    "finnhub-python>=2.4.27",
     "openai>=2.15.0",
+    "openai-agents>=0.6.7",
+    "openpyxl>=3.1.5",
     "pydantic>=2.12.5",
     "python-dotenv>=1.2.1",
-]
-
-[dependency-groups]
-agents = [
-    "openai-agents>=0.6.7",
     "together>=1.5.34",
-]
-
-data = [
     "yfinance>=1.0",
-    "openpyxl>=3.1.5",
-    "finnhub-python>=2.4.27",
 ]
