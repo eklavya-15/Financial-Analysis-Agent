@@ -469,39 +469,29 @@ name = "financial-analysis-agent"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
+    { name = "aiohttp" },
     { name = "fastapi" },
+    { name = "finnhub-python" },
     { name = "openai" },
+    { name = "openai-agents" },
+    { name = "openpyxl" },
     { name = "pydantic" },
     { name = "python-dotenv" },
-]
-
-[package.dev-dependencies]
-agents = [
-    { name = "openai-agents" },
     { name = "together" },
-]
-data = [
-    { name = "finnhub-python" },
-    { name = "openpyxl" },
     { name = "yfinance" },
 ]
 
 [package.metadata]
 requires-dist = [
+    { name = "aiohttp", specifier = ">=3.13.3" },
     { name = "fastapi", specifier = ">=0.128.0" },
+    { name = "finnhub-python", specifier = ">=2.4.27" },
     { name = "openai", specifier = ">=2.15.0" },
+    { name = "openai-agents", specifier = ">=0.6.7" },
+    { name = "openpyxl", specifier = ">=3.1.5" },
     { name = "pydantic", specifier = ">=2.12.5" },
     { name = "python-dotenv", specifier = ">=1.2.1" },
-]
-
-[package.metadata.requires-dev]
-agents = [
-    { name = "openai-agents", specifier = ">=0.6.7" },
     { name = "together", specifier = ">=1.5.34" },
-]
-data = [
-    { name = "finnhub-python", specifier = ">=2.4.27" },
-    { name = "openpyxl", specifier = ">=3.1.5" },
     { name = "yfinance", specifier = ">=1.0" },
 ]
 

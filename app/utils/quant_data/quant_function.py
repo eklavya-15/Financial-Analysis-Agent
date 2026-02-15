@@ -242,6 +242,10 @@ def analyze_company_sync(ticker_symbol: str) -> dict:
     
     # Fetch data once
     ticker = yf.Ticker(ticker_symbol)
+
+    if ticker is None:
+        return {"error": "Ticker not found"}
+    
     income_raw = ticker.quarterly_financials
     balance_raw = ticker.balance_sheet
     cf_raw = ticker.quarterly_cashflow
