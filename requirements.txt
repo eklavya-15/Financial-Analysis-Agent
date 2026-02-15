@@ -162,8 +162,6 @@ python-multipart==0.0.22
     # via mcp
 pytz==2025.2
     # via yfinance
-pywin32==311
-    # via mcp
 referencing==0.37.0
     # via
     #   jsonschema
