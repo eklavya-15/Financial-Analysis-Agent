@@ -222,3 +222,4 @@ websockets==16.0
     # via yfinance
 yfinance==1.1.0
     # via financial-analysis-agent (pyproject.toml)
+gunicorn==21.2.0
