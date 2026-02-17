@@ -4,10 +4,6 @@ import yfinance as yf
 from typing import Dict
 
 
-# =========================
-# Helpers
-# =========================
-
 def _safe_df(df: pd.DataFrame, name: str) -> pd.DataFrame | None:
     """Return df if valid, else None"""
     if df is None or not isinstance(df, pd.DataFrame) or df.empty:
@@ -98,14 +94,19 @@ def analyze_revenue_growth(income: pd.DataFrame) -> Dict:
     z = (qoq - mean) / std if std and std > 0 else 0
 
     return {
-        "metric": metric,
+        "metric": "revenue_growth",
+        "latest": float(round(latest, 2)),
+        "previous_q": float(round(prev_q, 2)),
+        "previous_y": float(round(prev_y, 2)),
         "qoq_pct": round(float(qoq), 2),
         "yoy_pct": round(float(yoy), 2),
         "mean_growth": round(float(mean), 2),
         "std_dev": round(float(std), 2),
         "z_score": round(float(z), 2),
         "flag": bool(abs(z) > 2),
-        "insight": f"Revenue grew {qoq:+.2f}% QoQ"
+        "insight": (
+            f"Revenue changed {qoq:+.2f}% QoQ and {yoy:+.2f}% YoY"
+        )
     }
 
 
@@ -160,7 +161,9 @@ def analyze_profitability_ratios(ticker: yf.Ticker) -> Dict:
         "metric": metric,
         "roe": round(float(roe * 100), 2),
         "roa": round(float(roa * 100), 2),
-        "insight": "Profitability ratios evaluated"
+        "insight": (
+            f"ROE is {roe*100:.2f}%, ROA is {roa*100:.2f}%"
+        )
     }
 
 
@@ -192,6 +195,7 @@ def analyze_fcf_margin(cf: pd.DataFrame, income: pd.DataFrame) -> Dict:
     return {
         "metric": metric,
         "latest": round(float(latest), 2),
+        "previous": round(float(previous), 2),
         "change_bps": int(round(change_bps)),
         "flag": bool(abs(change_bps) > 200),
         "insight": f"FCF margin changed {change_bps:+.0f} bps QoQ"
@@ -220,10 +224,9 @@ def analyze_company_sync(ticker_symbol: str) -> Dict:
             "revenue_growth": analyze_revenue_growth(income),
             "operating_margin": analyze_operating_margin(income),
             "profitability_ratios": analyze_profitability_ratios(ticker),
+            "fcf_margin": analyze_fcf_margin(cf, income) 
         }
 
-        if cf is not None:
-            analyses["fcf_margin"] = analyze_fcf_margin(cf, income)
 
         valid = {k: v for k, v in analyses.items() if "error" not in v}
         flagged = [v for v in valid.values() if v.get("flag")]
@@ -231,9 +234,11 @@ def analyze_company_sync(ticker_symbol: str) -> Dict:
         return {
             "summary": {
                 "metrics_analyzed": len(valid),
-                "alerts": len(flagged)
+                "alerts": len(flagged),
+                "flagged_metrics": flagged,
             },
-            "details": valid
+            "details": valid,
+
         }
 
     except Exception as e:
