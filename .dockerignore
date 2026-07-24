@@ -1,0 +1,50 @@
+# Git
+.git
+.github
+.gitignore
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+__pycache__
+*.pyc
+*.pyo
+.pytest_cache
+.mypy_cache
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+wheels/
+
+# Virtual environments
+.venv/
+venv/
+
+# Node
+node_modules/
+
+# Environment files
+.env
+.env.*
+
+# Test files
+test*.py
+tests/
+test/
+
+# Uploads / generated files
+uploads/
+evaluation/
+Notes/
+
+# OS/editor files
+.DS_Store
+.vscode/
+.idea/
+
+# Fly
+fly.toml
+*.md

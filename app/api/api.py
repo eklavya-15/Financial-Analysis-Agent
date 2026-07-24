@@ -8,6 +8,7 @@ from app.state.persist_state import get_persist_state_disk
 from app.stream import streams
 from fastapi.responses import StreamingResponse
 from fastapi import WebSocket, WebSocketDisconnect
+from app.utils.notif import notify
 
 TEMP_STATES_DIR = Path("temp_states")
 REPORT_DIR = Path("reports")
@@ -26,6 +27,7 @@ app.add_middleware(
 async def run(query: str):
     state_id = str(uuid.uuid4())
     print(f"Starting job with ID: {state_id}")
+    notify("Job Started", f"Job ID: {state_id}\nQuery: {query}")
 
     if state_id not in streams:
         streams[state_id] = asyncio.Queue()
