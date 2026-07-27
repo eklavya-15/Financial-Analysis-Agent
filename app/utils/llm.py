@@ -79,16 +79,14 @@ def get_client(provider: str):
 # -------------------------
 
 MODEL_MAP = {
-    "openai": "gpt-4o-mini",
+    "openai": "gpt-5",
     "together": "openai/gpt-oss-120b",
     "openrouter": "openai/gpt-oss-120b",
     "gemini": "gemini-3-flash-preview",
 }
 
 
-# -------------------------
 # Chat API (single entry)
-# -------------------------
 
 async def chat(
     system: str,

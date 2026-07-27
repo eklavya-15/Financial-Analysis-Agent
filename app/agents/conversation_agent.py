@@ -1,4 +1,4 @@
-from app.state.persist_state import get_persist_state_disk, save_persist_state_disk
+from app.persistence.api import get_state, save_state
 from app.utils.llm import chat
 import json
 import asyncio
@@ -17,11 +17,11 @@ Rules:
 
 class ConversationAgent:
     async def run(self, state_id: str, user_question: str) -> str:
-        state = await get_persist_state_disk(state_id)
+        state = await get_state(state_id)
 
         payload = {
-            "context": state.get("conversation_context", {}),
-            "memory": state.get("conversation_memory", ""),
+            "context": state.conversation_context,
+            "memory": state.conversation_memory,
             "question": user_question
         }
 
@@ -29,14 +29,14 @@ class ConversationAgent:
         answer = resp.choices[0].message.content.strip()
 
         # Update rolling memory (lightweight, bounded)
-        state["conversation_memory"] = self._update_memory(
-            state.get("conversation_memory", ""),
+        state.conversation_memory = self._update_memory(
+            state.conversation_memory,
             user_question,
             answer
         )
 
         # Return answer first, then persist state (fire-and-forget)
-        asyncio.create_task(save_persist_state_disk(state_id, state))
+        asyncio.create_task(save_state(state_id, state))
         return answer
 
     def _update_memory(self, memory: str, question: str, answer: str) -> str:

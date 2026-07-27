@@ -1,19 +1,20 @@
 import asyncio
-from app.state.store import load_state, save_state
+from app.persistence.api import save_state
 from app.utils.news_filter.finnub_news_filter import get_filtered_company_events
+from app.schemas.schema_state import AgentState
 
 
 class NewsAgent:
-    async def run(self, state_id: str):
-        state = await load_state(state_id)
+    async def run(self, state_id: str, state: AgentState):
+        state.state = "News Collection"
         ctx = state.conversation_context
         
-        tickers = state.ticker  
+        tickers = state.ticker   
 
         async def fetch_for_ticker(ticker: str):
             events = await get_filtered_company_events(
                 ticker=ticker,
-                keep_alive_delay=0.5  # websocket keep-alive
+                keep_alive_delay=0.5  
             )
             return {
                 "company": ticker,
@@ -34,8 +35,9 @@ class NewsAgent:
                 continue
             all_ticker_news.append(result)
 
+        ctx["news_events"] = all_ticker_news  # updating conversation context
         state.news_events = all_ticker_news
-        ctx["news_events"] = all_ticker_news
+        print(all_ticker_news[:2])  
         await save_state(state_id, state)
 
-        print(f"NewsAgent completed. {len(all_ticker_news)} companies processed.")
+        print(f"News Agent completed successfully. \n{len(all_ticker_news)} companies processed. \nNews events collected: {sum(len(item['news']) for item in all_ticker_news)}")

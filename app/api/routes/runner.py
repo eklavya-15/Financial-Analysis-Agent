@@ -1,13 +1,12 @@
+import asyncio
 from datetime import date
 from app.agents.quant_agent import QuantAgent
 from app.agents.news_agent import NewsAgent
 from app.agents.synthesizer_agent import Synthesizer
 from app.agent_router.intent_router import route
-from app.state.persist_report import persist_report
-from app.state.schema_state import AgentState
-from app.state.persist_state import save_persist_state_disk
-from app.state.store import save_state, load_state, delete_state
-import asyncio
+from app.persistence.api import delete_report, get_report, save_report, save_state, get_state, delete_state
+from app.schemas.schema_state import AgentState
+from app.utils.notif import notify
 from app.stream import streams
 
 async def run_agent_job_nostream(state_id: str, query: str):
@@ -24,32 +23,29 @@ async def run_agent_job_nostream(state_id: str, query: str):
         "news_events": {},
         "analyst_judgements": {}
     }
-    await save_state(state_id, state)
 
     # Routing
-    tasks = await route(query, state_id)
+    tasks, state2 = await route(query, state_id, state)
 
     agent_jobs = []
 
     if "quant" in tasks:
-        agent_jobs.append(QuantAgent().run(state_id))
+        agent_jobs.append(QuantAgent().run(state_id, state2))
 
     if "news" in tasks:
-        agent_jobs.append(NewsAgent().run(state_id))
+        agent_jobs.append(NewsAgent().run(state_id, state2))
 
     if agent_jobs:
         await asyncio.gather(*agent_jobs)
 
-    # Synthesis
-    await Synthesizer().run(state_id)
+    state3 = await get_state(state_id)
 
-    # Finalize
-    state = await load_state(state_id)
-    state.status = "done"
-    await save_state(state_id, state)
+    # Synthesis
+    state4 = await Synthesizer().run(state_id, state3)
     
-    await save_persist_state_disk(state_id, state)              # full internal state
-    await persist_report(state_id, state.draft_report) # clean product output
+    await save_state(state_id, state4)              
+    await delete_report(state_id)
+    await delete_state(state_id)
 
 async def run_agent_job(state_id: str, query: str):
     queue = streams.get(state_id)
@@ -73,52 +69,54 @@ async def run_agent_job(state_id: str, query: str):
             "analyst_judgements": {}
         }
 
-        await save_state(state_id, state)
-        await queue.put({"type": "status", "stage": "init", "message": "Job initialized"})
+        # wait
+        await queue.put({"type": "status", "stage": "initialized", "message": "Job initialized"})
         await asyncio.sleep(0.5)
 
         # Routing
         await queue.put({"type": "status", "stage": "routing", "message": "Routing query to agents"})
-        tasks = await route(query, state_id)
-        await queue.put({"type": "status", "stage": "routing", "message": f"Agents: {', '.join(tasks)}"})
+        tasks, state2 = await route(query, state_id, state)
         await asyncio.sleep(0.5)
 
+        # Run agents concurrently
         agent_jobs = []
         
         if "quant" in tasks:
-            await queue.put({"type": "agent_start", "agent": "quant", "message": "Quant agent started"})
-            agent_jobs.append(QuantAgent().run(state_id))
+            await queue.put({"type": "status", "stage": "quant", "message": "Quant agent started"})
+            agent_jobs.append(QuantAgent().run(state_id, state2))
             
         if "news" in tasks:
-            await queue.put({"type": "agent_start", "agent": "news", "message": "News agent started"})
-            agent_jobs.append(NewsAgent().run(state_id))
+            await queue.put({"type": "status", "stage": "news", "message": "News agent started"})
+            agent_jobs.append(NewsAgent().run(state_id, state2))
 
         if agent_jobs:
-            await queue.put({"type": "status", "stage": "processing", "message": f"Running {len(agent_jobs)} agent(s)"})
             await asyncio.gather(*agent_jobs, return_exceptions=True)
             await queue.put({"type": "status", "stage": "processing", "message": "All agents completed"})
 
+        state3 = await get_state(state_id)
+
         # Synthesis
-        await queue.put({"type": "status", "stage": "synthesis", "message": "Synthesizing report"})
-        await Synthesizer().run(state_id)
+        await queue.put({"type": "status", "stage": "generating", "message": "Synthesizing report"})
+        state4, generated_report = await Synthesizer().run(state_id, state3)
 
         # Finalize
-        state = await load_state(state_id)
-        state.state = "Finalizing"
-        await save_state(state_id, state)
+        state4.state = "Finalizing"
+        await save_state(state_id, state4) 
 
         # Send result
-        draft_report = state.draft_report if hasattr(state, 'draft_report') else "No report"
-        await queue.put({
-            "type": "result",
-            "stage": "completed",
-            "message": f"Report completed",  
-        })
+        await queue.put({"type": "status", "stage": "completed", "message": "Report Generated"})
 
+        # Notify me
         await queue.put({"type": "done", "message": "Job finished"})
-
-        await save_persist_state_disk(state_id, state)              # full internal state
-        await persist_report(state_id, state.draft_report) # clean product output
+        summary_snippet = ""
+        try:
+            if isinstance(generated_report, dict):
+                summary_snippet = generated_report.get("summary", "")
+            else:
+                summary_snippet = getattr(generated_report, "summary", "")
+        except Exception:
+            summary_snippet = ""
+        notify("FinsightAI Ran Successfully", summary_snippet)  
 
         
     except Exception as e:
@@ -128,10 +126,11 @@ async def run_agent_job(state_id: str, query: str):
         
         await queue.put({"type": "error", "message": f"Failed: {str(e)}"})
         await queue.put({"type": "done", "message": "Job terminated"})
+        notify("FinsightAI Job Failed", f"Error: {str(e)}")
     
     finally:
         await asyncio.sleep(1)
         streams.pop(state_id, None)
-        delete_state(state_id)
+        await delete_state(state_id)
         print(f"✓ Cleaned up job {state_id}")
     

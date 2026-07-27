@@ -1,7 +1,8 @@
 from pydantic import BaseModel
 from typing import List
 import httpx
-from app.state.store import load_state, save_state
+from app.schemas.schema_state import AgentState
+from app.persistence.api import save_state
 
 class RouteAgentResponse(BaseModel):
     agents: List[str]
@@ -57,10 +58,7 @@ INSTRUCTIONS = """
 router_agent = get_router_agent()
 Runner = get_runner()
 
-async def route(task:str, state_id:str) -> list[str]:
-    state = await load_state(state_id)
-    ctx = state.conversation_context
-
+async def route(task:str, state_id:str, state:AgentState) -> tuple[list[str], AgentState]:
     response = await Runner.run(router_agent, task, max_turns=3)
     
     resp:RouteAgentResponse = response.final_output
@@ -83,8 +81,7 @@ async def route(task:str, state_id:str) -> list[str]:
     state.ticker = tickers
 
     state.conversation_context["companies"] = state.companies
-    # print(mapping)
     await save_state(state_id, state)
 
-    return resp.agents
+    return resp.agents, state
 

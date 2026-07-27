@@ -1,6 +1,6 @@
 from dataclasses import dataclass, field
 from typing import List, Dict, Any
-from app.state.schema_report import ReportSchema
+from app.schemas.schema_report import ReportSchema
 
 @dataclass
 class AgentState:
