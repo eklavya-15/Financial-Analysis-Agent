@@ -162,7 +162,6 @@ class Synthesizer:
         )
         normalized_report = _normalize_report(report)
         final_report = asdict(normalized_report)
-        state.draft_report = final_report
         print("Generated structured report:", final_report)
         outlook_map = {
             o["company"]: o["outlook"]

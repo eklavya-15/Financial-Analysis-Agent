@@ -15,9 +15,6 @@ class AgentState:
     # Qualitative
     news_events: List[Dict[str, Any]] = field(default_factory=list)
 
-    # Drafting
-    draft_report: ReportSchema | None = None
-
    # Conversation context for LLM
     conversation_context: Dict[str, Any] = field(default_factory=dict)
 

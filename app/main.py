@@ -10,7 +10,6 @@ async def main():
     await run_agent_job_nostream(state_id, query)
 
     state = await get_state(state_id)
-    print(state.draft_report)
 
 if __name__ == "__main__":
     asyncio.run(main())
