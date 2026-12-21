@@ -12,17 +12,17 @@ from app.stream import streams
 async def run_agent_job_nostream(state_id: str, query: str):
     # Initialize state
     state = AgentState(task=query,state="initialized")
-    state.conversation_context = {
-        "meta": {
-            "generated_at": date.today(),
-            "scope": "US equities",
-            "data_freshness_days": 180
-        },
-        "companies": {},
-        "financial_metrics": {},
-        "news_events": {},
-        "analyst_judgements": {}
-    }
+    # state.conversation_context = {
+    #     "meta": {
+    #         "generated_at": date.today(),
+    #         "scope": "US equities",
+    #         "data_freshness_days": 180
+    #     },
+    #     "companies": {},
+    #     "financial_metrics": {},
+    #     "news_events": {},
+    #     "analyst_judgements": {}
+    # }
 
     # Routing
     tasks, state2 = await route(query, state_id, state)
@@ -39,11 +39,13 @@ async def run_agent_job_nostream(state_id: str, query: str):
         await asyncio.gather(*agent_jobs)
 
     state3 = await get_state(state_id)
+    if state3 is None:
+        raise RuntimeError(f"No state found for {state_id}")
 
     # Synthesis
     state4 = await Synthesizer().run(state_id, state3)
     
-    await save_state(state_id, state4)              
+    # await save_state(state_id, state4)              
     await delete_report(state_id)
     await delete_state(state_id)
 
@@ -57,26 +59,13 @@ async def run_agent_job(state_id: str, query: str):
     try:
         # Initialize
         state = AgentState(task=query, state="initialized")
-        state.conversation_context = {
-            "meta": {
-                "generated_at": date.today(),
-                "scope": "US equities",
-                "data_freshness_days": 180
-            },
-            "companies": {},
-            "financial_metrics": {},
-            "news_events": {},
-            "analyst_judgements": {}
-        }
 
         # wait
         await queue.put({"type": "status", "stage": "initialized", "message": "Job initialized"})
-        await asyncio.sleep(0.5)
 
         # Routing
         await queue.put({"type": "status", "stage": "routing", "message": "Routing query to agents"})
         tasks, state2 = await route(query, state_id, state)
-        await asyncio.sleep(0.5)
 
         # Run agents concurrently
         agent_jobs = []
@@ -94,6 +83,8 @@ async def run_agent_job(state_id: str, query: str):
             await queue.put({"type": "status", "stage": "processing", "message": "All agents completed"})
 
         state3 = await get_state(state_id)
+        if state3 is None:
+            raise RuntimeError(f"No state found for {state_id}")
 
         # Synthesis
         await queue.put({"type": "status", "stage": "generating", "message": "Synthesizing report"})
@@ -109,13 +100,13 @@ async def run_agent_job(state_id: str, query: str):
         # Notify me
         await queue.put({"type": "done", "message": "Job finished"})
         summary_snippet = ""
-        try:
-            if isinstance(generated_report, dict):
-                summary_snippet = generated_report.get("summary", "")
-            else:
-                summary_snippet = getattr(generated_report, "summary", "")
-        except Exception:
-            summary_snippet = ""
+        # try:
+        #     if isinstance(generated_report, dict):
+        #         summary_snippet = generated_report.get("summary", "")
+        #     else:
+        #         summary_snippet = getattr(generated_report, "summary", "")
+        # except Exception:
+        #     summary_snippet = ""
         notify("FinsightAI Ran Successfully", summary_snippet)  
 
         
@@ -131,6 +122,5 @@ async def run_agent_job(state_id: str, query: str):
     finally:
         await asyncio.sleep(1)
         streams.pop(state_id, None)
-        await delete_state(state_id)
         print(f"✓ Cleaned up job {state_id}")
     

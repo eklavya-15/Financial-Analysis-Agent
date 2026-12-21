@@ -81,27 +81,27 @@ async def websocket_endpoint(ws: WebSocket, job_id: str):
         # Cleanup
         streams.pop(job_id, None)
 
-@app.get("/stream/{job_id}")
-async def stream(job_id: str):
-    if job_id not in streams:
-        streams[job_id] = asyncio.Queue()
-    queue = streams[job_id]
+# @app.get("/stream/{job_id}")
+# async def stream(job_id: str):
+#     if job_id not in streams:
+#         streams[job_id] = asyncio.Queue()
+#     queue = streams[job_id]
 
-    async def event_generator():
-        while True:
-            data = await queue.get()
-            yield (f"data: {json.dumps(data)}\n\n").encode("utf-8")
-            await asyncio.sleep(0)
+#     async def event_generator():
+#         while True:
+#             data = await queue.get()
+#             yield (f"data: {json.dumps(data)}\n\n").encode("utf-8")
+#             await asyncio.sleep(0)
 
-            if data.get("type") == "done":
-                break
+#             if data.get("type") == "done":
+#                 break
 
-    return StreamingResponse(
-        event_generator(),
-        media_type="text/event-stream",
-        headers={
-            "Cache-Control": "no-cache",
-            "Connection": "keep-alive",
-            "X-Accel-Buffering": "no",  
-        }
-    )
+#     return StreamingResponse(
+#         event_generator(),
+#         media_type="text/event-stream",
+#         headers={
+#             "Cache-Control": "no-cache",
+#             "Connection": "keep-alive",
+#             "X-Accel-Buffering": "no",  
+#         }
+#     )

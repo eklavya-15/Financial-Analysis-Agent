@@ -158,7 +158,7 @@ async def generate_structured_report(system, payload, retries=2):
 
     for attempt in range(retries + 1):
         print(f"Attempt {attempt + 1} to generate structured report...")
-        resp = await chat(system, payload)
+        resp = await chat(system=system, user_query=payload)
         raw = resp.choices[0].message.content.strip()
 
         try:

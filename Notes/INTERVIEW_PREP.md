@@ -27,7 +27,7 @@ The project is a single-user financial analysis copilot. Given a free-text query
          ▼
 ┌─────────────────────────────────────────────────────────┐
 │                   FastAPI (app/api/api.py)              │
-│  - CORS restricted to known origins                    │
+│  - CORS restricted to known origins                     │
 │  - In-memory stream queues (app/stream.py)              │
 └─────────────────────────────────────────────────────────┘
          │
@@ -219,12 +219,11 @@ SSE/WebSocket stream back to client
 3. `streams[state_id] = asyncio.Queue()` creates a queue for progress events.
 4. `asyncio.create_task(run_agent_job(state_id, query))` starts the pipeline without blocking the response.
 5. Client receives `{ "job_id": state_id }`.
-6. Client connects to `GET /stream/{state_id}`.
-7. `event_generator` awaits the queue and yields Server-Sent Events of JSON payloads.
+6. Client connects to `GET /ws/{state_id}`.
+7. WebSocket endpoint listens on `streams[state_id]`, reads each queued event (`status`, `progress`, `done`, etc.), and pushes it to the connected client in real     time; it stays open until the job ends or the client disconnects, then closes the stream.
 8. Inside `run_agent_job`:
    - Creates `AgentState(task=query, state="initialized")` and sets `conversation_context` to a plain dict: `{meta: {generated_at, scope: "US equities", data_freshness_days: 180}, companies, financial_metrics, news_events, analyst_judgements}`.
-   - `save_state` persists it to Redis.
-   - Puts `{"type": "status", "stage": "initialized"}` into the queue, sleeps 0.5s.
+   - `save_state` persists it to Redis Upstash.
    - `route(query, state_id, state)` calls OpenAI Agents `Runner.run` (max 3 turns, model `gpt-4o-mini`) to get `RouteAgentResponse`.
    - For each company in `resp.companies`, resolves ticker via `resolve_ticker` (httpx → Yahoo Finance; fallback `company.upper()`), deduped through a `mapping` dict.
    - Sets `state.companies`, `state.ticker`, `state.conversation_context["companies"]`; saves state.
@@ -234,11 +233,11 @@ SSE/WebSocket stream back to client
    - `Synthesizer.run(state_id, state)` builds a system prompt embedding `SCHEMA_HINT`, calls `generate_structured_report(system, payload, retries=2)`.
    - `generate_structured_report` calls `chat(...)` **without** `response_format` (plain chat completion), parses JSON, hydrates into `ReportSchema` dataclasses, and retries up to 2 times appending the error to the system prompt.
    - `_normalize_report` clamps scores to 0–100, trims rationale to ≤3 items, sorts scores descending, and derives missing outlooks from scores.
-   - Runner sets `state.state = "Finalizing"`, saves state + report to Redis, puts `completed` status and `done` events, and fires a success Pushover notification.
+   - Runner sets `state.state = "Finalizing"`, saves state + report to Redis upstash, puts `completed` status and `done` events, and fires a success Pushover notification.
    - `finally`: sleeps 1s, removes the stream queue, `delete_state` (Redis).
 9. SSE generator sees `type: done`, breaks, and closes the stream.
 
-### 4.3 Non-streaming lifecycle
+### 4.3 Non-streaming lifecycle (testing)
 
 `app/main.py` uses `run_agent_job_nostream(state_id, query)`:
 - Same pipeline, but no queue, no progress messages, no Pushover, and `asyncio.gather(*agent_jobs)` **without** `return_exceptions=True` (one failing agent aborts the job).
@@ -286,7 +285,7 @@ Persistence is backed by **Upstash Redis** (serverless Redis) via `app/persisten
 
 ### 6.2 Schema / models
 
-**`AgentState`** (`app/schemas/schema_state.py`) — dataclass:
+**`AgentState`** (`app/schemas/schema_state.py`) — dataclass:(when you want to use class as a container)
 ```python
 @dataclass
 class AgentState:

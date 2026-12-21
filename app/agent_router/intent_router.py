@@ -1,25 +1,36 @@
 from pydantic import BaseModel
-from typing import List
+from typing import List, Optional
 import httpx
 from app.schemas.schema_state import AgentState
 from app.persistence.api import save_state
+from agents import Agent, Runner, OpenAIChatCompletionsModel, set_tracing_disabled
+from app.utils.llm import get_provider, get_client, MODEL_MAP, set_provider
 
 class RouteAgentResponse(BaseModel):
     agents: List[str]
     companies: List[str]
 
-def get_router_agent():
-    from agents import Agent
+def get_agent_model(
+        provider: Optional[str] = None,
+    ) -> OpenAIChatCompletionsModel:
 
+        provider = provider or get_provider()
+
+        return OpenAIChatCompletionsModel(
+            model=MODEL_MAP[provider],
+            openai_client=get_client(provider),
+        )
+
+def get_router_agent():
+    set_tracing_disabled(True)
     return Agent(
         name="Router_Agent",
         instructions=INSTRUCTIONS,
         output_type=RouteAgentResponse,
-        model="gpt-4o-mini",
+        model=get_agent_model(),    
     )
 
 def get_runner():
-    from agents import Runner
     return Runner
 
 async def resolve_ticker(company: str) -> str:
@@ -80,7 +91,7 @@ async def route(task:str, state_id:str, state:AgentState) -> tuple[list[str], Ag
     state.companies = resp.companies
     state.ticker = tickers
 
-    state.conversation_context["companies"] = state.companies
+    # state.conversation_context["companies"] = state.companies
     await save_state(state_id, state)
 
     return resp.agents, state

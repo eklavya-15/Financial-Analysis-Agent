@@ -1,0 +1,1289 @@
+{
+  "ticker": "META",
+  "status": "ok",
+  "similarity_mode": "lexical_fallback",
+  "company_name": null,
+  "generated_at": "2026-12-21T21:00:26.325108Z",
+  "window_days": 180,
+  "news": {
+    "primary": [
+      {
+        "date": "2026-12-17",
+        "source": "Yahoo",
+        "headline": "Meta Has 55 Buy Ratings and Just One Sell, and It’s Up 10% in a Month. Here’s What Wall Street Expects",
+        "summary": "A $9.89B legal settlement dragged down Meta's earnings, yet the ad business underneath kept accelerating. Free cash flow has turned negative, though, and the AI buildout keeps getting pricier. Can the ad engine keep paying the bills?",
+        "url": "https://finnhub.io/api/news?id=58d7e1599b5b6b8e3575eb54b32967f06e9a5ab963c1b62f7e6a6499ea0595d6",
+        "tier": "primary",
+        "event_type": "lawsuit",
+        "content_type": "analysis",
+        "story_type": "analysis",
+        "materiality": 2.72,
+        "materiality_label": "major",
+        "sentiment": 1.99,
+        "sentiment_label": "neutral",
+        "subject_relevance": 4.0,
+        "financial_relevance": 3.35,
+        "evidence": [
+          {
+            "headline": "Meta Has 55 Buy Ratings and Just One Sell, and It’s Up 10% in a Month. Here’s What Wall Street Expects",
+            "summary": "A $9.89B legal settlement dragged down Meta's earnings, yet the ad business underneath kept accelerating. Free cash flow has turned negative, though, and the AI buildout keeps getting pricier. Can the ad engine keep paying the bills?",
+            "source": "Yahoo",
+            "url": "https://finnhub.io/api/news?id=58d7e1599b5b6b8e3575eb54b32967f06e9a5ab963c1b62f7e6a6499ea0595d6",
+            "date": "2026-12-17"
+          }
+        ],
+        "mmr_score": 0.5362460399155963,
+        "cluster_size": 1,
+        "also_covered_by": [],
+        "rank_score": 0.715,
+        "exclusion_reason": null
+      },
+      {
+        "date": "2026-12-19",
+        "source": "Yahoo",
+        "headline": "Meta’s 2027 Plan Is to Train a Model “in the Same Class as Today’s Leaders.” Meta’s Capex Isn’t Done",
+        "summary": "Key TakeawaysA reported internal memo puts training an AI model “in the same class as today’s leaders” among Meta’s 2027 goals, along with launching Muse for Enterprise in the first half of the year. That goal admits Meta’s models trail rivals such as Alphabet’s Gemini, and catching up points to more capital spending in 2027.",
+        "url": "https://finnhub.io/api/news?id=1b922560703a946b371165b2a4b5ba42d19b2116cbc9ec25d356f176c7004c6b",
+        "tier": "primary",
+        "event_type": "investment",
+        "content_type": "news",
+        "story_type": "new_development",
+        "materiality": 2.14,
+        "materiality_label": "moderate",
+        "sentiment": 1.75,
+        "sentiment_label": "neutral",
+        "subject_relevance": 4.0,
+        "financial_relevance": 2.28,
+        "evidence": [
+          {
+            "headline": "Meta’s 2027 Plan Is to Train a Model “in the Same Class as Today’s Leaders.” Meta’s Capex Isn’t Done",
+            "summary": "Key TakeawaysA reported internal memo puts training an AI model “in the same class as today’s leaders” among Meta’s 2027 goals, along with launching Muse for Enterprise in the first half of the year. That goal admits Meta’s models trail rivals such as Alphabet’s Gemini, and catching up points to more capital spending in 2027.",
+            "source": "Yahoo",
+            "url": "https://finnhub.io/api/news?id=1b922560703a946b371165b2a4b5ba42d19b2116cbc9ec25d356f176c7004c6b",
+            "date": "2026-12-19"
+          }
+        ],
+        "mmr_score": 0.5078456439502617,
+        "cluster_size": 1,
+        "also_covered_by": [],
+        "rank_score": 0.692,
+        "exclusion_reason": null
+      },
+      {
+        "date": "2026-12-21",
+        "source": "Yahoo",
+        "headline": "Meta’s Bonds Trade Like They’re “Two or Three Notches Lower,” per Marathon’s CEO. Its Capex Bill Is Why",
+        "summary": "Key TakeawaysAsked about Meta and Nvidia, Bruce Richards, who heads CVC Marathon, said AA names trade as though they’re two or three notches lower in credit. He ties it to heavy borrowing for the AI build, and Meta’s total debt, leases included, more than doubled in a year to $115 billion.",
+        "url": "https://finnhub.io/api/news?id=e3ef86ac6d86ccc0eb095539f2e36a6f9ca002990a9473bcb271a948719d82d6",
+        "tier": "primary",
+        "event_type": "financing",
+        "content_type": "news",
+        "story_type": "reaction",
+        "materiality": 2.17,
+        "materiality_label": "moderate",
+        "sentiment": 0.83,
+        "sentiment_label": "negative",
+        "subject_relevance": 3.95,
+        "financial_relevance": 3.2,
+        "evidence": [
+          {
+            "headline": "Meta’s Bonds Trade Like They’re “Two or Three Notches Lower,” per Marathon’s CEO. Its Capex Bill Is Why",
+            "summary": "Key TakeawaysAsked about Meta and Nvidia, Bruce Richards, who heads CVC Marathon, said AA names trade as though they’re two or three notches lower in credit. He ties it to heavy borrowing for the AI build, and Meta’s total debt, leases included, more than doubled in a year to $115 billion.",
+            "source": "Yahoo",
+            "url": "https://finnhub.io/api/news?id=e3ef86ac6d86ccc0eb095539f2e36a6f9ca002990a9473bcb271a948719d82d6",
+            "date": "2026-12-21"
+          }
+        ],
+        "mmr_score": 0.4894768250893202,
+        "cluster_size": 1,
+        "also_covered_by": [],
+        "rank_score": 0.679,
+        "exclusion_reason": null
+      },
+      {
+        "date": "2026-12-19",
+        "source": "Yahoo",
+        "headline": "What Does Meta (META) Face From A New UK WhatsApp AI Probe?",
+        "summary": "Meta Platforms (NasdaqGS:META) is facing a new UK Competition and Markets Authority antitrust probe into WhatsApp access for rival AI agents. The CMA inquiry focuses on whether Meta restricts third party AI assistants from integrating with WhatsApp while expanding its own Muse AI agent. At the same time, Meta is rolling out Muse AI through partnerships with platforms including Prisjakt and…",
+        "url": "https://finnhub.io/api/news?id=bc96a040c017118af21840e166e9b76080eb1c477f055e833f9cc1ec9cabe6be",
+        "tier": "primary",
+        "event_type": "regulation",
+        "content_type": "news",
+        "story_type": "new_development",
+        "materiality": 2.18,
+        "materiality_label": "moderate",
+        "sentiment": 1.01,
+        "sentiment_label": "negative",
+        "subject_relevance": 3.99,
+        "financial_relevance": 1.69,
+        "evidence": [
+          {
+            "headline": "What Does Meta (META) Face From A New UK WhatsApp AI Probe?",
+            "summary": "Meta Platforms (NasdaqGS:META) is facing a new UK Competition and Markets Authority antitrust probe into WhatsApp access for rival AI agents. The CMA inquiry focuses on whether Meta restricts third party AI assistants from integrating with WhatsApp while expanding its own Muse AI agent. At the same time, Meta is rolling out Muse AI through partnerships with platforms including Prisjakt and…",
+            "source": "Yahoo",
+            "url": "https://finnhub.io/api/news?id=bc96a040c017118af21840e166e9b76080eb1c477f055e833f9cc1ec9cabe6be",
+            "date": "2026-12-19"
+          }
+        ],
+        "mmr_score": 0.48231785838554164,
+        "cluster_size": 1,
+        "also_covered_by": [],
+        "rank_score": 0.658,
+        "exclusion_reason": null
+      },
+      {
+        "date": "2026-12-18",
+        "source": "Yahoo",
+        "headline": "Meta loses High Court battle over Online Safety Act",
+        "summary": "The owner of Facebook has lost a High Court battle over the Online Safety Act after it challenged rules dictating how much it could be fined.",
+        "url": "https://finnhub.io/api/news?id=2198087b37318574cd2da74bab19a7e2aaff805b7afae7ba7b0f8d7cdbca913d",
+        "tier": "primary",
+        "event_type": "lawsuit",
+        "content_type": "news",
+        "story_type": "new_development",
+        "materiality": 2.12,
+        "materiality_label": "moderate",
+        "sentiment": 0.82,
+        "sentiment_label": "negative",
+        "subject_relevance": 3.98,
+        "financial_relevance": 1.8,
+        "evidence": [
+          {
+            "headline": "Meta loses High Court battle over Online Safety Act",
+            "summary": "The owner of Facebook has lost a High Court battle over the Online Safety Act after it challenged rules dictating how much it could be fined.",
+            "source": "Yahoo",
+            "url": "https://finnhub.io/api/news?id=2198087b37318574cd2da74bab19a7e2aaff805b7afae7ba7b0f8d7cdbca913d",
+            "date": "2026-12-18"
+          }
+        ],
+        "mmr_score": 0.48046693170742927,
+        "cluster_size": 1,
+        "also_covered_by": [],
+        "rank_score": 0.656,
+        "exclusion_reason": null
+      },
+      {
+        "date": "2026-12-21",
+        "source": "Yahoo",
+        "headline": "Meta Will Use Muse Chats to Target Ads. Any Extra Ad ROI Is “Very, Very Valuable” for Meta",
+        "summary": "Key TakeawaysMeta will let its Muse AI agent share a summary of users’ interests and shopping preferences with Facebook and Instagram for ad targeting, though not before March 31, 2027. Meta doesn’t report Muse revenue yet, but a 1% lift on Meta’s $196.",
+        "url": "https://finnhub.io/api/news?id=406e77882b69289641b300427d23b8d0507efa4d8a213a708f7e7f696d08965e",
+        "tier": "primary",
+        "event_type": "product",
+        "content_type": "news",
+        "story_type": "new_development",
+        "materiality": 1.67,
+        "materiality_label": "moderate",
+        "sentiment": 2.96,
+        "sentiment_label": "positive",
+        "subject_relevance": 4.0,
+        "financial_relevance": 2.26,
+        "evidence": [
+          {
+            "headline": "Meta Will Use Muse Chats to Target Ads. Any Extra Ad ROI Is “Very, Very Valuable” for Meta",
+            "summary": "Key TakeawaysMeta will let its Muse AI agent share a summary of users’ interests and shopping preferences with Facebook and Instagram for ad targeting, though not before March 31, 2027. Meta doesn’t report Muse revenue yet, but a 1% lift on Meta’s $196.",
+            "source": "Yahoo",
+            "url": "https://finnhub.io/api/news?id=406e77882b69289641b300427d23b8d0507efa4d8a213a708f7e7f696d08965e",
+            "date": "2026-12-21"
+          }
+        ],
+        "mmr_score": 0.47659189803203306,
+        "cluster_size": 1,
+        "also_covered_by": [],
+        "rank_score": 0.664,
+        "exclusion_reason": null
+      },
+      {
+        "date": "2026-12-16",
+        "source": "Yahoo",
+        "headline": "Meta Met Its 2026 Data Center Capacity Target Early and Is Already Building for 2027. That’s Great News for Nvidia",
+        "summary": "Key TakeawaysMeta said today that it met its 2026 data center capacity target ahead of year-end and is already building capacity for 2027. Meta’s early start on 2027 cuts against the view that AI spending peaks next year, which is great news for Nvidia and Arista Networks.",
+        "url": "https://finnhub.io/api/news?id=70625c1b39b3774a3325fa68fd6cdf2a7374b3535bad7235a5af49cc40be9186",
+        "tier": "primary",
+        "event_type": "investment",
+        "content_type": "analysis",
+        "story_type": "new_development",
+        "materiality": 2.28,
+        "materiality_label": "moderate",
+        "sentiment": 3.42,
+        "sentiment_label": "positive",
+        "subject_relevance": 3.99,
+        "financial_relevance": 2.27,
+        "evidence": [
+          {
+            "headline": "Meta Met Its 2026 Data Center Capacity Target Early and Is Already Building for 2027. That’s Great News for Nvidia",
+            "summary": "Key TakeawaysMeta said today that it met its 2026 data center capacity target ahead of year-end and is already building capacity for 2027. Meta’s early start on 2027 cuts against the view that AI spending peaks next year, which is great news for Nvidia and Arista Networks.",
+            "source": "Yahoo",
+            "url": "https://finnhub.io/api/news?id=70625c1b39b3774a3325fa68fd6cdf2a7374b3535bad7235a5af49cc40be9186",
+            "date": "2026-12-16"
+          }
+        ],
+        "mmr_score": 0.4722694893460482,
+        "cluster_size": 1,
+        "also_covered_by": [],
+        "rank_score": 0.671,
+        "exclusion_reason": null
+      },
+      {
+        "date": "2026-12-17",
+        "source": "Yahoo",
+        "headline": "Mark Zuckerberg passes Larry Page to become the world’s third-richest person, worth $232.7 billion",
+        "summary": "Meta's Muse agent drew 10 million users in six weeks, while Alphabet's $51.4 billion quarterly AI spend pushed its free cash flow into the red.",
+        "url": "https://finnhub.io/api/news?id=8ba6670027e5337bac3fc149d17c9106b4ae3b4bbbf923511e4fbb44ce2c4940",
+        "tier": "primary",
+        "event_type": "valuation",
+        "content_type": "news",
+        "story_type": "new_development",
+        "materiality": 1.56,
+        "materiality_label": "moderate",
+        "sentiment": 3.21,
+        "sentiment_label": "positive",
+        "subject_relevance": 3.91,
+        "financial_relevance": 2.67,
+        "evidence": [
+          {
+            "headline": "Mark Zuckerberg passes Larry Page to become the world’s third-richest person, worth $232.7 billion",
+            "summary": "Meta's Muse agent drew 10 million users in six weeks, while Alphabet's $51.4 billion quarterly AI spend pushed its free cash flow into the red.",
+            "source": "Yahoo",
+            "url": "https://finnhub.io/api/news?id=8ba6670027e5337bac3fc149d17c9106b4ae3b4bbbf923511e4fbb44ce2c4940",
+            "date": "2026-12-17"
+          }
+        ],
+        "mmr_score": 0.4696797781054815,
+        "cluster_size": 1,
+        "also_covered_by": [],
+        "rank_score": 0.662,
+        "exclusion_reason": null
+      },
+      {
+        "date": "2026-12-18",
+        "source": "Yahoo",
+        "headline": "Meta Loses UK Court Fight Over 10% Revenue Penalty Rules",
+        "summary": "A British court upheld Ofcom's authority to use qualifying global revenue when calculating potential penalties.",
+        "url": "https://finnhub.io/api/news?id=6e95a1a23ed3d88e933b5df1f66eb01d52117cbc4e8933a8f38c0aeb7fd580cd",
+        "tier": "primary",
+        "event_type": "lawsuit",
+        "content_type": "news",
+        "story_type": "new_development",
+        "materiality": 1.93,
+        "materiality_label": "moderate",
+        "sentiment": 0.74,
+        "sentiment_label": "negative",
+        "subject_relevance": 3.97,
+        "financial_relevance": 1.96,
+        "evidence": [
+          {
+            "headline": "Meta Loses UK Court Fight Over 10% Revenue Penalty Rules",
+            "summary": "A British court upheld Ofcom's authority to use qualifying global revenue when calculating potential penalties.",
+            "source": "Yahoo",
+            "url": "https://finnhub.io/api/news?id=6e95a1a23ed3d88e933b5df1f66eb01d52117cbc4e8933a8f38c0aeb7fd580cd",
+            "date": "2026-12-18"
+          }
+        ],
+        "mmr_score": 0.4576202764331568,
+        "cluster_size": 1,
+        "also_covered_by": [],
+        "rank_score": 0.652,
+        "exclusion_reason": null
+      },
+      {
+        "date": "2026-12-16",
+        "source": "Benzinga",
+        "headline": "Meta Platforms CEO Mark Zuckerberg Posts on X \"Introducing Muse Video 2 and Muse Image 2. Major advances in longer and multi-turn generation and editing. Starting to roll out in Muse and the Meta API today\"",
+        "summary": "https://x.com/finkd/status/2133321305361613137?a=o0tCcBGMx5HNP0lAVkg&amp;s=46",
+        "url": "https://finnhub.io/api/news?id=4004df66236749e7dde29ae701635e5289d4c1c72e89956b120f03663382432e",
+        "tier": "primary",
+        "event_type": "product",
+        "content_type": "news",
+        "story_type": "new_development",
+        "materiality": 2.11,
+        "materiality_label": "moderate",
+        "sentiment": 3.26,
+        "sentiment_label": "positive",
+        "subject_relevance": 3.95,
+        "financial_relevance": 1.48,
+        "evidence": [
+          {
+            "headline": "Meta Platforms CEO Mark Zuckerberg Posts on X \"Introducing Muse Video 2 and Muse Image 2. Major advances in longer and multi-turn generation and editing. Starting to roll out in Muse and the Meta API today\"",
+            "summary": "https://x.com/finkd/status/2133321305361613137?a=o0tCcBGMx5HNP0lAVkg&amp;s=46",
+            "source": "Benzinga",
+            "url": "https://finnhub.io/api/news?id=4004df66236749e7dde29ae701635e5289d4c1c72e89956b120f03663382432e",
+            "date": "2026-12-16"
+          }
+        ],
+        "mmr_score": 0.44724557702612144,
+        "cluster_size": 1,
+        "also_covered_by": [],
+        "rank_score": 0.622,
+        "exclusion_reason": null
+      }
+    ],
+    "context": [
+      {
+        "date": "2026-12-18",
+        "source": "Yahoo",
+        "headline": "Social media romance scams cost Americans $298 million in 2025. WhatsApp just added a scam alert",
+        "summary": "WhatsApp's new Scam Alert pauses suspicious chats from strangers. Executives at Codex, Arch Network, CertiK and Nexo say a warning label can only do so much.",
+        "url": "https://finnhub.io/api/news?id=b9dda0bf72ffcf0da3781ec57fea89c3e6818fae2c4ec75d0410e9061d81139e",
+        "tier": "context",
+        "event_type": "product",
+        "content_type": "news",
+        "story_type": "new_development",
+        "materiality": 1.11,
+        "materiality_label": "minor",
+        "sentiment": 2.02,
+        "sentiment_label": "neutral",
+        "subject_relevance": 2.69,
+        "financial_relevance": 1.04,
+        "evidence": [
+          {
+            "headline": "Social media romance scams cost Americans $298 million in 2025. WhatsApp just added a scam alert",
+            "summary": "WhatsApp's new Scam Alert pauses suspicious chats from strangers. Executives at Codex, Arch Network, CertiK and Nexo say a warning label can only do so much.",
+            "source": "Yahoo",
+            "url": "https://finnhub.io/api/news?id=b9dda0bf72ffcf0da3781ec57fea89c3e6818fae2c4ec75d0410e9061d81139e",
+            "date": "2026-12-18"
+          }
+        ],
+        "mmr_score": 0.3503203584567033,
+        "cluster_size": 1,
+        "also_covered_by": [],
+        "rank_score": 0.484,
+        "exclusion_reason": null
+      }
+    ]
+  },
+  "funnel": {
+    "prefilter": {
+      "raw": 246,
+      "parsed": 246,
+      "in_window": 246,
+      "source_ok": 246,
+      "not_junk": 242,
+      "mentions_company": 89,
+      "not_roundup": 89,
+      "after_exact_dedupe": 88,
+      "clusters": 84,
+      "sent_to_jev": 40
+    },
+    "jev": {
+      "total_articles": 40,
+      "successful": 40,
+      "failed": 0,
+      "total_elapsed_ms": 2507.17,
+      "average_request_ms": 342.35
+    },
+    "postfilter": {
+      "classified": 40,
+      "jev_failed": 0,
+      "usable": 40,
+      "primary": 10,
+      "context": 1,
+      "excluded": 29,
+      "excluded_low_materiality": 17,
+      "excluded_promotional": 1,
+      "excluded_over_limit_or_type_cap": 11
+    }
+  },
+  "excluded": [
+    {
+      "date": "2026-12-21",
+      "source": "Yahoo",
+      "headline": "RBC Names Meta a 2027 Best Idea as Meta Stock Rises 3%",
+      "summary": "Meta shares rose 2.98% after RBC highlighted Muse adoption \"ahead of full monetization,\" a week after JPMorgan picked Meta for 2027 too.",
+      "url": "https://finnhub.io/api/news?id=9361de977b504ad6a71b32184ae2a1e4ae71b954d58046923868922675e0b304",
+      "tier": null,
+      "event_type": "valuation",
+      "content_type": "analyst_note",
+      "story_type": "new_development",
+      "materiality": 0.52,
+      "materiality_label": "minor",
+      "sentiment": 3.26,
+      "sentiment_label": "positive",
+      "subject_relevance": 3.99,
+      "financial_relevance": 1.9,
+      "evidence": [
+        {
+          "headline": "RBC Names Meta a 2027 Best Idea as Meta Stock Rises 3%",
+          "summary": "Meta shares rose 2.98% after RBC highlighted Muse adoption \"ahead of full monetization,\" a week after JPMorgan picked Meta for 2027 too.",
+          "source": "Yahoo",
+          "url": "https://finnhub.io/api/news?id=9361de977b504ad6a71b32184ae2a1e4ae71b954d58046923868922675e0b304",
+          "date": "2026-12-21"
+        }
+      ],
+      "mmr_score": null,
+      "cluster_size": 1,
+      "also_covered_by": [],
+      "rank_score": 0.0,
+      "exclusion_reason": "low_materiality"
+    },
+    {
+      "date": "2026-12-21",
+      "source": "CNBC",
+      "headline": "Cramer’s Stop Trading: Amazon and Meta",
+      "summary": "CNBC's Jim Cramer talks the latest moves from two of the largest companies across the consumer and communication sectors.",
+      "url": "https://finnhub.io/api/news?id=7dbff09dcf25313fc7128c6cd94a47d35a1e658f2540259db644229406c99748",
+      "tier": null,
+      "event_type": "valuation",
+      "content_type": "opinion",
+      "story_type": "analysis",
+      "materiality": 0.17,
+      "materiality_label": "none",
+      "sentiment": 1.86,
+      "sentiment_label": "neutral",
+      "subject_relevance": 2.39,
+      "financial_relevance": 0.66,
+      "evidence": [
+        {
+          "headline": "Cramer’s Stop Trading: Amazon and Meta",
+          "summary": "CNBC's Jim Cramer talks the latest moves from two of the largest companies across the consumer and communication sectors.",
+          "source": "CNBC",
+          "url": "https://finnhub.io/api/news?id=7dbff09dcf25313fc7128c6cd94a47d35a1e658f2540259db644229406c99748",
+          "date": "2026-12-21"
+        }
+      ],
+      "mmr_score": null,
+      "cluster_size": 1,
+      "also_covered_by": [],
+      "rank_score": 0.0,
+      "exclusion_reason": "low_materiality"
+    },
+    {
+      "date": "2026-12-21",
+      "source": "Yahoo",
+      "headline": "Dow Futures Slip, S&P 500, Nasdaq Futures Climb Overnight After Winning Week On Wall Street — ANT, META, GOOGL, AMZN Stocks In Focus",
+      "summary": "Last week, U.S. markets turned green, with the Nasdaq Composite surging 5.51%, while the S&P 500 gained 3.33% and the Dow added more than 1%.",
+      "url": "https://finnhub.io/api/news?id=940e41a050a267213bbfaf4a96ca7c665e3b682e4e62b46ee23a9c807738421e",
+      "tier": null,
+      "event_type": "macro",
+      "content_type": "news",
+      "story_type": "reaction",
+      "materiality": 0.24,
+      "materiality_label": "none",
+      "sentiment": 2.04,
+      "sentiment_label": "neutral",
+      "subject_relevance": 1.25,
+      "financial_relevance": 0.51,
+      "evidence": [
+        {
+          "headline": "Dow Futures Slip, S&P 500, Nasdaq Futures Climb Overnight After Winning Week On Wall Street — ANT, META, GOOGL, AMZN Stocks In Focus",
+          "summary": "Last week, U.S. markets turned green, with the Nasdaq Composite surging 5.51%, while the S&P 500 gained 3.33% and the Dow added more than 1%.",
+          "source": "Yahoo",
+          "url": "https://finnhub.io/api/news?id=940e41a050a267213bbfaf4a96ca7c665e3b682e4e62b46ee23a9c807738421e",
+          "date": "2026-12-21"
+        }
+      ],
+      "mmr_score": null,
+      "cluster_size": 1,
+      "also_covered_by": [],
+      "rank_score": 0.0,
+      "exclusion_reason": "low_materiality"
+    },
+    {
+      "date": "2026-12-18",
+      "source": "Yahoo",
+      "headline": "The EU Fined TikTok a Record $2 Billion Over Infinite Scroll. That’s a Warning for Meta",
+      "summary": "Key TakeawaysThe European Commission fined TikTok a record €1. 91 billion ($2 billion) under the Digital Services Act for addictive design features like infinite scroll and autoplay.",
+      "url": "https://finnhub.io/api/news?id=7f888bca75e7ef4802d8c94634fd714d99699dd2944792e2b2622d5f9261cc02",
+      "tier": null,
+      "event_type": "regulation",
+      "content_type": "news",
+      "story_type": "new_development",
+      "materiality": 0.89,
+      "materiality_label": "minor",
+      "sentiment": 1.17,
+      "sentiment_label": "negative",
+      "subject_relevance": 2.13,
+      "financial_relevance": 0.99,
+      "evidence": [
+        {
+          "headline": "The EU Fined TikTok a Record $2 Billion Over Infinite Scroll. That’s a Warning for Meta",
+          "summary": "Key TakeawaysThe European Commission fined TikTok a record €1. 91 billion ($2 billion) under the Digital Services Act for addictive design features like infinite scroll and autoplay.",
+          "source": "Yahoo",
+          "url": "https://finnhub.io/api/news?id=7f888bca75e7ef4802d8c94634fd714d99699dd2944792e2b2622d5f9261cc02",
+          "date": "2026-12-18"
+        }
+      ],
+      "mmr_score": null,
+      "cluster_size": 1,
+      "also_covered_by": [],
+      "rank_score": 0.0,
+      "exclusion_reason": "low_materiality"
+    },
+    {
+      "date": "2026-12-18",
+      "source": "Yahoo",
+      "headline": "3 AI Stocks Leading the Market Rebound (META, APP, ANET)",
+      "summary": "Meta Platforms, AppLovin and Arista Networks shares have shown exceptional outperformance amid the recent market rebound.",
+      "url": "https://finnhub.io/api/news?id=4de68662cdf76922a1721048d77a94c3a170f1a960208f4961471f165fdedd28",
+      "tier": null,
+      "event_type": "financials",
+      "content_type": "news",
+      "story_type": "reaction",
+      "materiality": 0.14,
+      "materiality_label": "none",
+      "sentiment": 2.18,
+      "sentiment_label": "neutral",
+      "subject_relevance": 3.6,
+      "financial_relevance": 1.35,
+      "evidence": [
+        {
+          "headline": "3 AI Stocks Leading the Market Rebound (META, APP, ANET)",
+          "summary": "Meta Platforms, AppLovin and Arista Networks shares have shown exceptional outperformance amid the recent market rebound.",
+          "source": "Yahoo",
+          "url": "https://finnhub.io/api/news?id=4de68662cdf76922a1721048d77a94c3a170f1a960208f4961471f165fdedd28",
+          "date": "2026-12-18"
+        }
+      ],
+      "mmr_score": null,
+      "cluster_size": 1,
+      "also_covered_by": [],
+      "rank_score": 0.0,
+      "exclusion_reason": "low_materiality"
+    },
+    {
+      "date": "2026-12-18",
+      "source": "Yahoo",
+      "headline": "‘The SaaS Apocalypse Was Real’: Joseph Carlson Dumps Salesforce, Intuit, Buys $186,000 Worth Of Meta",
+      "summary": "Quick Read Investor Joseph Carlson sold Salesforce and Intuit, citing concerns that AI could disrupt traditional software businesses. Carlson redirected the money into a $186,000 purchase of Meta, betting that AI will strengthen its advertising business rather than undermine its...",
+      "url": "https://finnhub.io/api/news?id=522624dbe8eb9183a9a9a55eef3357319d8c16bb823f3ec1ce1d7d00e6c222d7",
+      "tier": null,
+      "event_type": "other",
+      "content_type": "news",
+      "story_type": "new_development",
+      "materiality": 0.16,
+      "materiality_label": "none",
+      "sentiment": 3.12,
+      "sentiment_label": "positive",
+      "subject_relevance": 2.74,
+      "financial_relevance": 0.9,
+      "evidence": [
+        {
+          "headline": "‘The SaaS Apocalypse Was Real’: Joseph Carlson Dumps Salesforce, Intuit, Buys $186,000 Worth Of Meta",
+          "summary": "Quick Read Investor Joseph Carlson sold Salesforce and Intuit, citing concerns that AI could disrupt traditional software businesses. Carlson redirected the money into a $186,000 purchase of Meta, betting that AI will strengthen its advertising business rather than undermine its...",
+          "source": "Yahoo",
+          "url": "https://finnhub.io/api/news?id=522624dbe8eb9183a9a9a55eef3357319d8c16bb823f3ec1ce1d7d00e6c222d7",
+          "date": "2026-12-18"
+        }
+      ],
+      "mmr_score": null,
+      "cluster_size": 1,
+      "also_covered_by": [],
+      "rank_score": 0.0,
+      "exclusion_reason": "low_materiality"
+    },
+    {
+      "date": "2026-12-17",
+      "source": "Yahoo",
+      "headline": "Return on Invested Capital “Moves to the Forefront” in 2027, per Eric Sheridan. Meta and Microsoft Have to Show It",
+      "summary": "Key TakeawaysGoldman Sachs’ Eric Sheridan expects investors to judge the hyperscalers on the returns from their AI spending in 2027. Microsoft looks better placed than Meta to pass that test, since its cash left after capex has held steady.",
+      "url": "https://finnhub.io/api/news?id=b0c777c6b28b4845f837fa874c36db8fb06cc421bf8b69290ea6e20ddb56fe5b",
+      "tier": null,
+      "event_type": "financials",
+      "content_type": "analyst_note",
+      "story_type": "analysis",
+      "materiality": 0.9,
+      "materiality_label": "minor",
+      "sentiment": 1.0,
+      "sentiment_label": "negative",
+      "subject_relevance": 3.4,
+      "financial_relevance": 1.99,
+      "evidence": [
+        {
+          "headline": "Return on Invested Capital “Moves to the Forefront” in 2027, per Eric Sheridan. Meta and Microsoft Have to Show It",
+          "summary": "Key TakeawaysGoldman Sachs’ Eric Sheridan expects investors to judge the hyperscalers on the returns from their AI spending in 2027. Microsoft looks better placed than Meta to pass that test, since its cash left after capex has held steady.",
+          "source": "Yahoo",
+          "url": "https://finnhub.io/api/news?id=b0c777c6b28b4845f837fa874c36db8fb06cc421bf8b69290ea6e20ddb56fe5b",
+          "date": "2026-12-17"
+        }
+      ],
+      "mmr_score": null,
+      "cluster_size": 1,
+      "also_covered_by": [],
+      "rank_score": 0.0,
+      "exclusion_reason": "low_materiality"
+    },
+    {
+      "date": "2026-12-17",
+      "source": "Yahoo",
+      "headline": "Cathie Wood Sells $1.4M in Nvidia Stock; Trims Meta, Palantir, and Amazon",
+      "summary": "On Wednesday, Cathie Wood’s ARK Invest sold shares of Nvidia (NVDA), Meta Platforms (META), Palantir Technologies (PLTR) and Amazon.com (AMZN). The largest transaction of the day was on the buying side. According to ARK’s daily-trade disclosure, the fund bought 1,121,299 shares of biotech company Absci (ABSI), worth approximately $7.69 million. The shares were added through the ARK Innovation ETF…",
+      "url": "https://finnhub.io/api/news?id=5bcdcb4fb87137284712ca4d3ec77ea42ee9c2e592a388cad7b23abb97986894",
+      "tier": null,
+      "event_type": "other",
+      "content_type": "news",
+      "story_type": "new_development",
+      "materiality": 0.36,
+      "materiality_label": "none",
+      "sentiment": 1.65,
+      "sentiment_label": "neutral",
+      "subject_relevance": 2.3,
+      "financial_relevance": 0.52,
+      "evidence": [
+        {
+          "headline": "Cathie Wood Sells $1.4M in Nvidia Stock; Trims Meta, Palantir, and Amazon",
+          "summary": "On Wednesday, Cathie Wood’s ARK Invest sold shares of Nvidia (NVDA), Meta Platforms (META), Palantir Technologies (PLTR) and Amazon.com (AMZN). The largest transaction of the day was on the buying side. According to ARK’s daily-trade disclosure, the fund bought 1,121,299 shares of biotech company Absci (ABSI), worth approximately $7.69 million. The shares were added through the ARK Innovation ETF…",
+          "source": "Yahoo",
+          "url": "https://finnhub.io/api/news?id=5bcdcb4fb87137284712ca4d3ec77ea42ee9c2e592a388cad7b23abb97986894",
+          "date": "2026-12-17"
+        }
+      ],
+      "mmr_score": null,
+      "cluster_size": 1,
+      "also_covered_by": [],
+      "rank_score": 0.0,
+      "exclusion_reason": "low_materiality"
+    },
+    {
+      "date": "2026-12-17",
+      "source": "Yahoo",
+      "headline": "Is Meta's $875 Billion Off-Balance-Sheet Bill Alarming?",
+      "summary": "Start here: Is Google's $1.2 Trillion Off-Balance-Sheet Bill Alarming.",
+      "url": "https://finnhub.io/api/news?id=ec2f1473aa00d3559d098998cfafd6cea0d0989349c0b52c5b87348c98ddac91",
+      "tier": null,
+      "event_type": "financials",
+      "content_type": "opinion",
+      "story_type": "analysis",
+      "materiality": 0.64,
+      "materiality_label": "minor",
+      "sentiment": 1.27,
+      "sentiment_label": "negative",
+      "subject_relevance": 3.67,
+      "financial_relevance": 1.03,
+      "evidence": [
+        {
+          "headline": "Is Meta's $875 Billion Off-Balance-Sheet Bill Alarming?",
+          "summary": "Start here: Is Google's $1.2 Trillion Off-Balance-Sheet Bill Alarming.",
+          "source": "Yahoo",
+          "url": "https://finnhub.io/api/news?id=ec2f1473aa00d3559d098998cfafd6cea0d0989349c0b52c5b87348c98ddac91",
+          "date": "2026-12-17"
+        }
+      ],
+      "mmr_score": null,
+      "cluster_size": 1,
+      "also_covered_by": [],
+      "rank_score": 0.0,
+      "exclusion_reason": "low_materiality"
+    },
+    {
+      "date": "2026-12-16",
+      "source": "Yahoo",
+      "headline": "Cathie Wood Just Sold $8 Million of Meta. I’d Hold, but Its Spending Plan Is the Risk",
+      "summary": "Key TakeawaysCathie Wood’s ARK Invest sold 11,984 Meta shares from the ARK Innovation ETF on Dec. 15.",
+      "url": "https://finnhub.io/api/news?id=b664395af49e1154263fb426c705f7b8232cb862467c8d99bf56146eadecb4d0",
+      "tier": null,
+      "event_type": "investment",
+      "content_type": "opinion",
+      "story_type": "new_development",
+      "materiality": 0.39,
+      "materiality_label": "none",
+      "sentiment": 1.46,
+      "sentiment_label": "negative",
+      "subject_relevance": 3.76,
+      "financial_relevance": 0.89,
+      "evidence": [
+        {
+          "headline": "Cathie Wood Just Sold $8 Million of Meta. I’d Hold, but Its Spending Plan Is the Risk",
+          "summary": "Key TakeawaysCathie Wood’s ARK Invest sold 11,984 Meta shares from the ARK Innovation ETF on Dec. 15.",
+          "source": "Yahoo",
+          "url": "https://finnhub.io/api/news?id=b664395af49e1154263fb426c705f7b8232cb862467c8d99bf56146eadecb4d0",
+          "date": "2026-12-16"
+        }
+      ],
+      "mmr_score": null,
+      "cluster_size": 1,
+      "also_covered_by": [],
+      "rank_score": 0.0,
+      "exclusion_reason": "low_materiality"
+    },
+    {
+      "date": "2026-12-18",
+      "source": "Benzinga",
+      "headline": "Anthropic Overtakes Meta, TSMC and Broadcom Ahead of Nasdaq 100 Inclusion",
+      "summary": "Anthropic (ANT) jumped 12.8% to overtake Meta, TSMC and Broadcom in market value, ahead of joining the Nasdaq 100 and the QQQ fund on Monday.",
+      "url": "https://finnhub.io/api/news?id=8d3237dd852c0e02ba6a7e72df9eeb695c2df82b3bef0253302a4b7e083f19de",
+      "tier": null,
+      "event_type": "valuation",
+      "content_type": "news",
+      "story_type": "new_development",
+      "materiality": 0.44,
+      "materiality_label": "none",
+      "sentiment": 1.78,
+      "sentiment_label": "neutral",
+      "subject_relevance": 1.98,
+      "financial_relevance": 1.96,
+      "evidence": [
+        {
+          "headline": "Anthropic Overtakes Meta, TSMC and Broadcom Ahead of Nasdaq 100 Inclusion",
+          "summary": "Anthropic (ANT) jumped 12.8% to overtake Meta, TSMC and Broadcom in market value, ahead of joining the Nasdaq 100 and the QQQ fund on Monday.",
+          "source": "Benzinga",
+          "url": "https://finnhub.io/api/news?id=8d3237dd852c0e02ba6a7e72df9eeb695c2df82b3bef0253302a4b7e083f19de",
+          "date": "2026-12-18"
+        }
+      ],
+      "mmr_score": null,
+      "cluster_size": 1,
+      "also_covered_by": [],
+      "rank_score": 0.0,
+      "exclusion_reason": "low_materiality"
+    },
+    {
+      "date": "2026-12-19",
+      "source": "SeekingAlpha",
+      "headline": "Meta's AI Business Is Taking Shape. I'm Still Waiting For A Better Price",
+      "summary": "",
+      "url": "https://finnhub.io/api/news?id=686baa52efc3be59376e42660eead723cf35ce1939cd9d4598ac6961a0453753",
+      "tier": null,
+      "event_type": "valuation",
+      "content_type": "opinion",
+      "story_type": "analysis",
+      "materiality": 0.42,
+      "materiality_label": "none",
+      "sentiment": 2.78,
+      "sentiment_label": "positive",
+      "subject_relevance": 3.82,
+      "financial_relevance": 1.05,
+      "evidence": [
+        {
+          "headline": "Meta's AI Business Is Taking Shape. I'm Still Waiting For A Better Price",
+          "summary": "",
+          "source": "SeekingAlpha",
+          "url": "https://finnhub.io/api/news?id=686baa52efc3be59376e42660eead723cf35ce1939cd9d4598ac6961a0453753",
+          "date": "2026-12-19"
+        }
+      ],
+      "mmr_score": null,
+      "cluster_size": 1,
+      "also_covered_by": [],
+      "rank_score": 0.0,
+      "exclusion_reason": "low_materiality"
+    },
+    {
+      "date": "2026-12-21",
+      "source": "Yahoo",
+      "headline": "Meta (META) Approved a Stock With No Votes. Who Signed Off?",
+      "summary": "We just published a list of the Who Really Owns 10 of America’s Biggest Companies? and Meta Platforms (NASDAQ:META) ranked 7th on this list. You might already own part of America’s biggest companies without ever buying their stock. Picture a teacher in Ohio whose retirement account buys an index fund. The fund buys the shares, […]",
+      "url": "https://finnhub.io/api/news?id=8f9f95e3fa4962f0ceefceb547232c5e605c31cf99420207f38c375576e7fa88",
+      "tier": null,
+      "event_type": "other",
+      "content_type": "analysis",
+      "story_type": "analysis",
+      "materiality": 0.18,
+      "materiality_label": "none",
+      "sentiment": 1.96,
+      "sentiment_label": "neutral",
+      "subject_relevance": 2.98,
+      "financial_relevance": 0.44,
+      "evidence": [
+        {
+          "headline": "Meta (META) Approved a Stock With No Votes. Who Signed Off?",
+          "summary": "We just published a list of the Who Really Owns 10 of America’s Biggest Companies? and Meta Platforms (NASDAQ:META) ranked 7th on this list. You might already own part of America’s biggest companies without ever buying their stock. Picture a teacher in Ohio whose retirement account buys an index fund. The fund buys the shares, […]",
+          "source": "Yahoo",
+          "url": "https://finnhub.io/api/news?id=8f9f95e3fa4962f0ceefceb547232c5e605c31cf99420207f38c375576e7fa88",
+          "date": "2026-12-21"
+        }
+      ],
+      "mmr_score": null,
+      "cluster_size": 1,
+      "also_covered_by": [],
+      "rank_score": 0.0,
+      "exclusion_reason": "promotional"
+    },
+    {
+      "date": "2026-12-21",
+      "source": "Yahoo",
+      "headline": "Opinion: A “Massive CapEx Cut” Would Spark AI’s Biggest Rally, per Scott Galloway. So Where Does That Leave Meta?",
+      "summary": "Key TakeawaysScott Galloway said on Dec. 21 that the first AI company to announce a big capex cut would get the strongest reaction from the market.",
+      "url": "https://finnhub.io/api/news?id=2bcc6fc0e5cd2f80b312bf9697f123f2f7a2c30a6116cb81fed890d8afd309bc",
+      "tier": null,
+      "event_type": "investment",
+      "content_type": "opinion",
+      "story_type": "analysis",
+      "materiality": 0.24,
+      "materiality_label": "none",
+      "sentiment": 2.01,
+      "sentiment_label": "neutral",
+      "subject_relevance": 2.45,
+      "financial_relevance": 1.01,
+      "evidence": [
+        {
+          "headline": "Opinion: A “Massive CapEx Cut” Would Spark AI’s Biggest Rally, per Scott Galloway. So Where Does That Leave Meta?",
+          "summary": "Key TakeawaysScott Galloway said on Dec. 21 that the first AI company to announce a big capex cut would get the strongest reaction from the market.",
+          "source": "Yahoo",
+          "url": "https://finnhub.io/api/news?id=2bcc6fc0e5cd2f80b312bf9697f123f2f7a2c30a6116cb81fed890d8afd309bc",
+          "date": "2026-12-21"
+        }
+      ],
+      "mmr_score": null,
+      "cluster_size": 1,
+      "also_covered_by": [],
+      "rank_score": 0.0,
+      "exclusion_reason": "low_materiality"
+    },
+    {
+      "date": "2026-12-21",
+      "source": "Yahoo",
+      "headline": "Following Lightbridge And Meta News Is Oklo (OKLO) Still Below Fair Value?",
+      "summary": "Oklo (OKLO) is back on investors screens after widening its collaboration with Lightbridge on nuclear fuel supply, recycling, and manufacturing, complemented by progress on its Aurora Powerhouse and the Meta backed Ohio power campus. Oklo’s recent Lightbridge expansion and Meta backed Ohio campus news arrive after a volatile stretch, with the stock up 8.26% on a 1-day share price return and…",
+      "url": "https://finnhub.io/api/news?id=8b88f33e07abbf2aecd293887ec89a3a3df33caccf38fdcd6d86ce67251b0c91",
+      "tier": null,
+      "event_type": "investment",
+      "content_type": "analysis",
+      "story_type": "follow_up",
+      "materiality": 0.65,
+      "materiality_label": "minor",
+      "sentiment": 2.43,
+      "sentiment_label": "neutral",
+      "subject_relevance": 2.21,
+      "financial_relevance": 0.95,
+      "evidence": [
+        {
+          "headline": "Following Lightbridge And Meta News Is Oklo (OKLO) Still Below Fair Value?",
+          "summary": "Oklo (OKLO) is back on investors screens after widening its collaboration with Lightbridge on nuclear fuel supply, recycling, and manufacturing, complemented by progress on its Aurora Powerhouse and the Meta backed Ohio power campus. Oklo’s recent Lightbridge expansion and Meta backed Ohio campus news arrive after a volatile stretch, with the stock up 8.26% on a 1-day share price return and…",
+          "source": "Yahoo",
+          "url": "https://finnhub.io/api/news?id=8b88f33e07abbf2aecd293887ec89a3a3df33caccf38fdcd6d86ce67251b0c91",
+          "date": "2026-12-21"
+        }
+      ],
+      "mmr_score": null,
+      "cluster_size": 1,
+      "also_covered_by": [],
+      "rank_score": 0.0,
+      "exclusion_reason": "low_materiality"
+    },
+    {
+      "date": "2026-12-21",
+      "source": "Yahoo",
+      "headline": "Miami Agency Raging Agency Helps Red Light Bed Maker Trifecta Light Close Its First High-Ticket Bed Sale from Meta Ads in Two and a Half Weeks",
+      "summary": "Miami-based Raging Agency helped red light bed manufacturer Trifecta Light close its first high-ticket commercial bed sale from Meta ads within two and a half weeks of launch, building new ad creative, a landing page, and a fast sales handoff system.Miami, Florida--(Newsfile Corp. - December 21, 2026) - Raging Agency, a Miami agency that runs Facebook and Instagram ads for wellness technology…",
+      "url": "https://finnhub.io/api/news?id=253817fab7bdc8367e75d51afb96fd9a5820c1553e43d0136ae68525c76b7255",
+      "tier": null,
+      "event_type": "other",
+      "content_type": "news",
+      "story_type": "new_development",
+      "materiality": 0.37,
+      "materiality_label": "none",
+      "sentiment": 2.54,
+      "sentiment_label": "positive",
+      "subject_relevance": 2.33,
+      "financial_relevance": 0.4,
+      "evidence": [
+        {
+          "headline": "Miami Agency Raging Agency Helps Red Light Bed Maker Trifecta Light Close Its First High-Ticket Bed Sale from Meta Ads in Two and a Half Weeks",
+          "summary": "Miami-based Raging Agency helped red light bed manufacturer Trifecta Light close its first high-ticket commercial bed sale from Meta ads within two and a half weeks of launch, building new ad creative, a landing page, and a fast sales handoff system.Miami, Florida--(Newsfile Corp. - December 21, 2026) - Raging Agency, a Miami agency that runs Facebook and Instagram ads for wellness technology…",
+          "source": "Yahoo",
+          "url": "https://finnhub.io/api/news?id=253817fab7bdc8367e75d51afb96fd9a5820c1553e43d0136ae68525c76b7255",
+          "date": "2026-12-21"
+        }
+      ],
+      "mmr_score": null,
+      "cluster_size": 1,
+      "also_covered_by": [],
+      "rank_score": 0.0,
+      "exclusion_reason": "low_materiality"
+    },
+    {
+      "date": "2026-12-20",
+      "source": "Yahoo",
+      "headline": "Opinion: “What YouTube Did to Netflix, Meta May Do to YouTube,” per Scott Galloway. That’s a Big Risk for Alphabet",
+      "summary": "Key TakeawaysIn his 2027 predictions, Scott Galloway says Meta may do to YouTube what YouTube did to Netflix, with Reels bringing in an estimated $50 billion a year. That would put Reels roughly level with Netflix, which brought in $45.",
+      "url": "https://finnhub.io/api/news?id=f42ba4ddab5a73299ba7f9ce34564bff6b6fa6c1c750fae65a8a33bb1497b39e",
+      "tier": null,
+      "event_type": "financials",
+      "content_type": "opinion",
+      "story_type": "analysis",
+      "materiality": 0.57,
+      "materiality_label": "minor",
+      "sentiment": 3.35,
+      "sentiment_label": "positive",
+      "subject_relevance": 3.89,
+      "financial_relevance": 1.62,
+      "evidence": [
+        {
+          "headline": "Opinion: “What YouTube Did to Netflix, Meta May Do to YouTube,” per Scott Galloway. That’s a Big Risk for Alphabet",
+          "summary": "Key TakeawaysIn his 2027 predictions, Scott Galloway says Meta may do to YouTube what YouTube did to Netflix, with Reels bringing in an estimated $50 billion a year. That would put Reels roughly level with Netflix, which brought in $45.",
+          "source": "Yahoo",
+          "url": "https://finnhub.io/api/news?id=f42ba4ddab5a73299ba7f9ce34564bff6b6fa6c1c750fae65a8a33bb1497b39e",
+          "date": "2026-12-20"
+        }
+      ],
+      "mmr_score": null,
+      "cluster_size": 1,
+      "also_covered_by": [],
+      "rank_score": 0.0,
+      "exclusion_reason": "low_materiality"
+    },
+    {
+      "date": "2026-12-19",
+      "source": "Yahoo",
+      "headline": "Cathie Wood Keeps Selling Nvidia, Ark Also Cuts Meta, Palantir, Amazon Stakes",
+      "summary": "Quick Read Cathie Wood’s ARK Invest continued trimming Nvidia, selling another $1.4 million in shares Wednesday after unloading roughly $42.2 million the previous session. ARK also reduced positions in Meta, Palantir and Amazon, raising questions about how the high-profile fund...",
+      "url": "https://finnhub.io/api/news?id=eb448f209402a692745ad6e14f43a7308fd16ae2b7a08bc4f6254f0d3a8f70fe",
+      "tier": null,
+      "event_type": "other",
+      "content_type": "news",
+      "story_type": "follow_up",
+      "materiality": 0.45,
+      "materiality_label": "none",
+      "sentiment": 1.72,
+      "sentiment_label": "neutral",
+      "subject_relevance": 2.26,
+      "financial_relevance": 0.79,
+      "evidence": [
+        {
+          "headline": "Cathie Wood Keeps Selling Nvidia, Ark Also Cuts Meta, Palantir, Amazon Stakes",
+          "summary": "Quick Read Cathie Wood’s ARK Invest continued trimming Nvidia, selling another $1.4 million in shares Wednesday after unloading roughly $42.2 million the previous session. ARK also reduced positions in Meta, Palantir and Amazon, raising questions about how the high-profile fund...",
+          "source": "Yahoo",
+          "url": "https://finnhub.io/api/news?id=eb448f209402a692745ad6e14f43a7308fd16ae2b7a08bc4f6254f0d3a8f70fe",
+          "date": "2026-12-19"
+        }
+      ],
+      "mmr_score": null,
+      "cluster_size": 1,
+      "also_covered_by": [],
+      "rank_score": 0.0,
+      "exclusion_reason": "low_materiality"
+    },
+    {
+      "date": "2026-12-17",
+      "source": "Yahoo",
+      "headline": "Meta Stock Rises as New Muse AI Agent Targets India's 500 Million WhatsApp Users",
+      "summary": "Meta Expands AI Ambitions in India as WhatsApp Policy Draws Antitrust Scrutiny",
+      "url": "https://finnhub.io/api/news?id=e57c0eccf055052adbda89cda3a6cc2eeabf69dcdf0894e83b2cd2c1f5dd59cd",
+      "tier": "primary",
+      "event_type": "product",
+      "content_type": "news",
+      "story_type": "new_development",
+      "materiality": 1.73,
+      "materiality_label": "moderate",
+      "sentiment": 2.16,
+      "sentiment_label": "neutral",
+      "subject_relevance": 3.99,
+      "financial_relevance": 1.8,
+      "evidence": [
+        {
+          "headline": "Meta Stock Rises as New Muse AI Agent Targets India's 500 Million WhatsApp Users",
+          "summary": "Meta Expands AI Ambitions in India as WhatsApp Policy Draws Antitrust Scrutiny",
+          "source": "Yahoo",
+          "url": "https://finnhub.io/api/news?id=e57c0eccf055052adbda89cda3a6cc2eeabf69dcdf0894e83b2cd2c1f5dd59cd",
+          "date": "2026-12-17"
+        }
+      ],
+      "mmr_score": null,
+      "cluster_size": 1,
+      "also_covered_by": [],
+      "rank_score": 0.623,
+      "exclusion_reason": "over_limit_or_type_cap"
+    },
+    {
+      "date": "2026-12-17",
+      "source": "Yahoo",
+      "headline": "Meta Platforms Stocks Gain 3.4% as AI Spending Fears Ease",
+      "summary": "Shares climb with the AI group as investors weigh 26% revenue growth against a $35 billion quarterly capex bill.",
+      "url": "https://finnhub.io/api/news?id=5ecbcb5b7c1bf0399ba39f4bbd690f2f7c88bc1104fbee76caa490c7a11e9c58",
+      "tier": "primary",
+      "event_type": "investment",
+      "content_type": "news",
+      "story_type": "reaction",
+      "materiality": 1.21,
+      "materiality_label": "minor",
+      "sentiment": 2.4,
+      "sentiment_label": "neutral",
+      "subject_relevance": 3.99,
+      "financial_relevance": 3.32,
+      "evidence": [
+        {
+          "headline": "Meta Platforms Stocks Gain 3.4% as AI Spending Fears Ease",
+          "summary": "Shares climb with the AI group as investors weigh 26% revenue growth against a $35 billion quarterly capex bill.",
+          "source": "Yahoo",
+          "url": "https://finnhub.io/api/news?id=5ecbcb5b7c1bf0399ba39f4bbd690f2f7c88bc1104fbee76caa490c7a11e9c58",
+          "date": "2026-12-17"
+        }
+      ],
+      "mmr_score": null,
+      "cluster_size": 1,
+      "also_covered_by": [],
+      "rank_score": 0.599,
+      "exclusion_reason": "over_limit_or_type_cap"
+    },
+    {
+      "date": "2026-12-17",
+      "source": "Yahoo",
+      "headline": "Louisiana regulators greenlight 7 new Entergy gas plants for Meta",
+      "summary": "During a public hearing preceding the vote, some criticized the commission’s expedited process, which bypassed an independent recommendation from an administrative law judge about whether the project was in the public interest.",
+      "url": "https://finnhub.io/api/news?id=91f49ab01fbec99142d63b97fde857fc86170aaafbab4d5020526f2abcdce1a3",
+      "tier": "primary",
+      "event_type": "investment",
+      "content_type": "news",
+      "story_type": "new_development",
+      "materiality": 2.12,
+      "materiality_label": "moderate",
+      "sentiment": 2.66,
+      "sentiment_label": "positive",
+      "subject_relevance": 3.51,
+      "financial_relevance": 1.06,
+      "evidence": [
+        {
+          "headline": "Louisiana regulators greenlight 7 new Entergy gas plants for Meta",
+          "summary": "During a public hearing preceding the vote, some criticized the commission’s expedited process, which bypassed an independent recommendation from an administrative law judge about whether the project was in the public interest.",
+          "source": "Yahoo",
+          "url": "https://finnhub.io/api/news?id=91f49ab01fbec99142d63b97fde857fc86170aaafbab4d5020526f2abcdce1a3",
+          "date": "2026-12-17"
+        }
+      ],
+      "mmr_score": null,
+      "cluster_size": 1,
+      "also_covered_by": [],
+      "rank_score": 0.588,
+      "exclusion_reason": "over_limit_or_type_cap"
+    },
+    {
+      "date": "2026-12-17",
+      "source": "Yahoo",
+      "headline": "Meta Quest Expands 3D Film Offerings Via NBCU Partnership",
+      "summary": "Through a partnership with NBCUniversal, Meta has expanded the 3D movie selection on its Quest headsets, furthering the tech giant's ties to the film industry while attempting to provide a more robust use case for its newest virtual reality (VR) hardware as sales remain low.",
+      "url": "https://finnhub.io/api/news?id=8d3c5ddbcce4db0d5cf795516ed9b21c74c963add602b2681efd82fd2df0bd5c",
+      "tier": "primary",
+      "event_type": "partnership",
+      "content_type": "news",
+      "story_type": "new_development",
+      "materiality": 1.37,
+      "materiality_label": "minor",
+      "sentiment": 2.04,
+      "sentiment_label": "neutral",
+      "subject_relevance": 3.99,
+      "financial_relevance": 1.64,
+      "evidence": [
+        {
+          "headline": "Meta Quest Expands 3D Film Offerings Via NBCU Partnership",
+          "summary": "Through a partnership with NBCUniversal, Meta has expanded the 3D movie selection on its Quest headsets, furthering the tech giant's ties to the film industry while attempting to provide a more robust use case for its newest virtual reality (VR) hardware as sales remain low.",
+          "source": "Yahoo",
+          "url": "https://finnhub.io/api/news?id=8d3c5ddbcce4db0d5cf795516ed9b21c74c963add602b2681efd82fd2df0bd5c",
+          "date": "2026-12-17"
+        }
+      ],
+      "mmr_score": null,
+      "cluster_size": 1,
+      "also_covered_by": [],
+      "rank_score": 0.587,
+      "exclusion_reason": "over_limit_or_type_cap"
+    },
+    {
+      "date": "2026-12-18",
+      "source": "Yahoo",
+      "headline": "Meta’s 2027 AI Plan Leaks in a Chris Cox Memo",
+      "summary": "A leaked internal memo sketches Meta's boldest bets for 2027, from corporate AI sales to WhatsApp agents, yet it never puts a number on a single new revenue stream. Meanwhile, the spending bill keeps climbing.",
+      "url": "https://finnhub.io/api/news?id=d6f9f916bf06ddc282b35988ced9a04e566bb3a02e109f5ce16b888378fe9268",
+      "tier": "primary",
+      "event_type": "product",
+      "content_type": "news",
+      "story_type": "new_development",
+      "materiality": 1.21,
+      "materiality_label": "minor",
+      "sentiment": 1.49,
+      "sentiment_label": "negative",
+      "subject_relevance": 3.99,
+      "financial_relevance": 1.74,
+      "evidence": [
+        {
+          "headline": "Meta’s 2027 AI Plan Leaks in a Chris Cox Memo",
+          "summary": "A leaked internal memo sketches Meta's boldest bets for 2027, from corporate AI sales to WhatsApp agents, yet it never puts a number on a single new revenue stream. Meanwhile, the spending bill keeps climbing.",
+          "source": "Yahoo",
+          "url": "https://finnhub.io/api/news?id=d6f9f916bf06ddc282b35988ced9a04e566bb3a02e109f5ce16b888378fe9268",
+          "date": "2026-12-18"
+        }
+      ],
+      "mmr_score": null,
+      "cluster_size": 1,
+      "also_covered_by": [],
+      "rank_score": 0.584,
+      "exclusion_reason": "over_limit_or_type_cap"
+    },
+    {
+      "date": "2026-12-17",
+      "source": "Yahoo",
+      "headline": "Meta Reportedly Plans To Float Enterprise Version Of Muse AI In First Half Of 2027",
+      "summary": "Chief Product Officer Chris Cox outlined a sweeping 2027 roadmap for Meta that pairs a corporate Muse assistant with frontier AI models, expanded WhatsApp commerce and new hardware, The Information reported.",
+      "url": "https://finnhub.io/api/news?id=3be6e304e3c5ecf5bb1448c7599aa90d690437e73c6b9019b45c5052339c0a89",
+      "tier": "primary",
+      "event_type": "product",
+      "content_type": "news",
+      "story_type": "new_development",
+      "materiality": 1.21,
+      "materiality_label": "minor",
+      "sentiment": 2.95,
+      "sentiment_label": "positive",
+      "subject_relevance": 3.99,
+      "financial_relevance": 1.48,
+      "evidence": [
+        {
+          "headline": "Meta Reportedly Plans To Float Enterprise Version Of Muse AI In First Half Of 2027",
+          "summary": "Chief Product Officer Chris Cox outlined a sweeping 2027 roadmap for Meta that pairs a corporate Muse assistant with frontier AI models, expanded WhatsApp commerce and new hardware, The Information reported.",
+          "source": "Yahoo",
+          "url": "https://finnhub.io/api/news?id=3be6e304e3c5ecf5bb1448c7599aa90d690437e73c6b9019b45c5052339c0a89",
+          "date": "2026-12-17"
+        }
+      ],
+      "mmr_score": null,
+      "cluster_size": 1,
+      "also_covered_by": [],
+      "rank_score": 0.565,
+      "exclusion_reason": "over_limit_or_type_cap"
+    },
+    {
+      "date": "2026-12-20",
+      "source": "Yahoo",
+      "headline": "Meta Power Deal Might Change The Case For Investing In Vistra (VST)",
+      "summary": "Vistra has entered long-term power deals with Meta for 2,609 MW of carbon-free supply and joined a $2.3b Midland data center and generation campus with Diamondback and KKR's Helix Digital Infrastructure, tying its fleet more tightly to technology-driven demand. These commitments give Vistra greater revenue visibility from 20-year contracts while linking future nuclear upgrades and gas capacity to…",
+      "url": "https://finnhub.io/api/news?id=c1be8b0f0da7145361618fbba5f5f7548d869d8758a799fcce130d288f27a498",
+      "tier": "primary",
+      "event_type": "partnership",
+      "content_type": "analysis",
+      "story_type": "new_development",
+      "materiality": 1.36,
+      "materiality_label": "minor",
+      "sentiment": 2.97,
+      "sentiment_label": "positive",
+      "subject_relevance": 3.07,
+      "financial_relevance": 1.93,
+      "evidence": [
+        {
+          "headline": "Meta Power Deal Might Change The Case For Investing In Vistra (VST)",
+          "summary": "Vistra has entered long-term power deals with Meta for 2,609 MW of carbon-free supply and joined a $2.3b Midland data center and generation campus with Diamondback and KKR's Helix Digital Infrastructure, tying its fleet more tightly to technology-driven demand. These commitments give Vistra greater revenue visibility from 20-year contracts while linking future nuclear upgrades and gas capacity to…",
+          "source": "Yahoo",
+          "url": "https://finnhub.io/api/news?id=c1be8b0f0da7145361618fbba5f5f7548d869d8758a799fcce130d288f27a498",
+          "date": "2026-12-20"
+        }
+      ],
+      "mmr_score": null,
+      "cluster_size": 1,
+      "also_covered_by": [],
+      "rank_score": 0.56,
+      "exclusion_reason": "over_limit_or_type_cap"
+    },
+    {
+      "date": "2026-12-17",
+      "source": "Yahoo",
+      "headline": "Meta's Alexandr Wang 'spices' things up with Dune-inspired Muse Video 2 launch",
+      "summary": "Meta Platforms (META) chief AI officer Alexandr Wang celebrated the launch of the new Muse Video 2 by showing off the AI-powered video generator's capabilities and releasing a Dune-inspired video.",
+      "url": "https://finnhub.io/api/news?id=234ab9126d9f81fad095767f02828cea91b3727e18a0e75f7df6520d0ed5af42",
+      "tier": "primary",
+      "event_type": "product",
+      "content_type": "news",
+      "story_type": "new_development",
+      "materiality": 1.12,
+      "materiality_label": "minor",
+      "sentiment": 2.74,
+      "sentiment_label": "positive",
+      "subject_relevance": 3.85,
+      "financial_relevance": 0.93,
+      "evidence": [
+        {
+          "headline": "Meta's Alexandr Wang 'spices' things up with Dune-inspired Muse Video 2 launch",
+          "summary": "Meta Platforms (META) chief AI officer Alexandr Wang celebrated the launch of the new Muse Video 2 by showing off the AI-powered video generator's capabilities and releasing a Dune-inspired video.",
+          "source": "Yahoo",
+          "url": "https://finnhub.io/api/news?id=234ab9126d9f81fad095767f02828cea91b3727e18a0e75f7df6520d0ed5af42",
+          "date": "2026-12-17"
+        }
+      ],
+      "mmr_score": null,
+      "cluster_size": 1,
+      "also_covered_by": [],
+      "rank_score": 0.519,
+      "exclusion_reason": "over_limit_or_type_cap"
+    },
+    {
+      "date": "2026-12-19",
+      "source": "Yahoo",
+      "headline": "500 Million Reasons to Buy Meta Platforms Stock Today",
+      "summary": "Meta Platforms launched its Muse AI agent in India, one of its largest markets.",
+      "url": "https://finnhub.io/api/news?id=8ef07d7843966eb74b663c69d8931f5bc52fd7a2b27b3745e4a1ac7c62b0f0ba",
+      "tier": "primary",
+      "event_type": "product",
+      "content_type": "opinion",
+      "story_type": "new_development",
+      "materiality": 1.48,
+      "materiality_label": "minor",
+      "sentiment": 2.77,
+      "sentiment_label": "positive",
+      "subject_relevance": 3.97,
+      "financial_relevance": 1.35,
+      "evidence": [
+        {
+          "headline": "500 Million Reasons to Buy Meta Platforms Stock Today",
+          "summary": "Meta Platforms launched its Muse AI agent in India, one of its largest markets.",
+          "source": "Yahoo",
+          "url": "https://finnhub.io/api/news?id=8ef07d7843966eb74b663c69d8931f5bc52fd7a2b27b3745e4a1ac7c62b0f0ba",
+          "date": "2026-12-19"
+        }
+      ],
+      "mmr_score": null,
+      "cluster_size": 1,
+      "also_covered_by": [],
+      "rank_score": 0.504,
+      "exclusion_reason": "over_limit_or_type_cap"
+    },
+    {
+      "date": "2026-12-19",
+      "source": "Yahoo",
+      "headline": "Meta’s new AI video tool sends a signal to Meta stock investors",
+      "summary": "Meta’s new AI video model is aimed straight at the people who pay for its ads. The price says a lot about where Mark Zuckerberg thinks the money is.",
+      "url": "https://finnhub.io/api/news?id=20cf8cfc1dc52c4da3a8bb6efbce3a5162ef31007ed6813bc633df4e33fa452e",
+      "tier": "primary",
+      "event_type": "product",
+      "content_type": "opinion",
+      "story_type": "new_development",
+      "materiality": 1.16,
+      "materiality_label": "minor",
+      "sentiment": 2.46,
+      "sentiment_label": "neutral",
+      "subject_relevance": 3.97,
+      "financial_relevance": 1.21,
+      "evidence": [
+        {
+          "headline": "Meta’s new AI video tool sends a signal to Meta stock investors",
+          "summary": "Meta’s new AI video model is aimed straight at the people who pay for its ads. The price says a lot about where Mark Zuckerberg thinks the money is.",
+          "source": "Yahoo",
+          "url": "https://finnhub.io/api/news?id=20cf8cfc1dc52c4da3a8bb6efbce3a5162ef31007ed6813bc633df4e33fa452e",
+          "date": "2026-12-19"
+        }
+      ],
+      "mmr_score": null,
+      "cluster_size": 1,
+      "also_covered_by": [],
+      "rank_score": 0.471,
+      "exclusion_reason": "over_limit_or_type_cap"
+    },
+    {
+      "date": "2026-12-17",
+      "source": "Yahoo",
+      "headline": "Market Chatter: Meta Platforms to Launch Enterprise Version of Muse Assistant in H1 2027",
+      "summary": "Meta Platforms (META) intends to roll out an enterprise version of its Muse AI assistant for large c",
+      "url": "https://finnhub.io/api/news?id=4c3300c4a8fcfd1cc38e4651fb0ad5a42fe26f092e0041c0ef233574ee4eaf9d",
+      "tier": "primary",
+      "event_type": "product",
+      "content_type": "opinion",
+      "story_type": "new_development",
+      "materiality": 1.02,
+      "materiality_label": "minor",
+      "sentiment": 2.83,
+      "sentiment_label": "positive",
+      "subject_relevance": 3.96,
+      "financial_relevance": 1.19,
+      "evidence": [
+        {
+          "headline": "Market Chatter: Meta Platforms to Launch Enterprise Version of Muse Assistant in H1 2027",
+          "summary": "Meta Platforms (META) intends to roll out an enterprise version of its Muse AI assistant for large c",
+          "source": "Yahoo",
+          "url": "https://finnhub.io/api/news?id=4c3300c4a8fcfd1cc38e4651fb0ad5a42fe26f092e0041c0ef233574ee4eaf9d",
+          "date": "2026-12-17"
+        }
+      ],
+      "mmr_score": null,
+      "cluster_size": 1,
+      "also_covered_by": [],
+      "rank_score": 0.451,
+      "exclusion_reason": "over_limit_or_type_cap"
+    }
+  ],
+  "failed": []
+}

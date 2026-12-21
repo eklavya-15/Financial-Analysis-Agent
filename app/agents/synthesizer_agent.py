@@ -1,5 +1,5 @@
 from dataclasses import asdict
-from typing import List
+from typing import List, Literal, Any
 from app.persistence.api import save_state, save_report
 from app.utils.report_structured_ouptut import generate_structured_report
 from app.schemas.schema_state import AgentState
@@ -64,7 +64,7 @@ SCHEMA_HINT = {
 ALLOWED_OUTLOOKS = {"Bullish", "Neutral", "Bearish"}
 
 
-def _derive_outlook_from_score(score: int) -> str:
+def _derive_outlook_from_score(score: int) -> Literal["Bullish", "Neutral", "Bearish"]:
     if score >= 70:
         return "Bullish"
     if score >= 40:
@@ -120,10 +120,10 @@ def _normalize_report(report: ReportSchema) -> ReportSchema:
     return report
 
 class Synthesizer:
-    async def run(self, state_id: str, state: AgentState):
-        state.state = "Synthesis"
+    async def run(self, state_id: str, state: AgentState) -> tuple[AgentState, dict[str, Any]]: 
+        state.state = "Synthesizing Report"
         SYSTEM = f"""
-                You are a financial analysis engine that produces structured analyst judgements.
+                You are a financial analysis engine that produces structured analysis and create a thorough news report as per given instructions.
 
                 User Query:
                 {state.task}
@@ -162,20 +162,20 @@ class Synthesizer:
         )
         normalized_report = _normalize_report(report)
         final_report = asdict(normalized_report)
-        print("Generated structured report:", final_report)
+        # print("Generated structured report:", final_report)
         outlook_map = {
             o["company"]: o["outlook"]
             for o in final_report["outlooks"]
         }
 
-        ctx = state.conversation_context
-        for score in final_report["scores"]:
-            company = score["company"]
-            ctx["analyst_judgements"][company] = {
-                "score": score["score"],
-                "outlook": outlook_map.get(company),
-                "rationale": score["rationale"]
-            }
+        # ctx = state.conversation_context
+        # for score in final_report["scores"]:
+        #     company = score["company"]
+            # ctx["analyst_judgements"][company] = {
+            #     "score": score["score"],
+            #     "outlook": outlook_map.get(company),
+            #     "rationale": score["rationale"]
+            # }
         await save_report(state_id, final_report)
-        await save_state(state_id, state)
+        # await save_state(state_id, state)
         return state, final_report
