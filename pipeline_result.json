@@ -1,0 +1,202 @@
+{
+  "ticker": "META",
+  "company_name": null,
+  "generated_at": "2026-12-21T21:00:59.788529Z",
+  "window_days": 180,
+  "news": {
+    "primary": [],
+    "context": []
+  },
+  "funnel": {
+    "prefilter": {
+      "raw": 246,
+      "parsed": 246,
+      "in_window": 246,
+      "source_ok": 246,
+      "not_junk": 242,
+      "mentions_company": 89,
+      "not_roundup": 89,
+      "after_exact_dedupe": 88,
+      "clusters": 84,
+      "sent_to_jev": 40
+    },
+    "jev": {
+      "total_articles": 40,
+      "successful": 40,
+      "failed": 0,
+      "total_elapsed_ms": 2331.35,
+      "average_request_ms": 316.32
+    },
+    "postfilter": {
+      "classified": 40,
+      "jev_failed": 40,
+      "usable": 0,
+      "primary": 0,
+      "context": 0,
+      "excluded": 0
+    }
+  },
+  "excluded": [],
+  "failed": [
+    {
+      "headline": "RBC Names Meta a 2027 Best Idea as Meta Stock Rises 3%",
+      "error": "missing about_subject or materiality"
+    },
+    {
+      "headline": "Meta Reportedly Plans To Float Enterprise Version Of Muse AI In First Half Of 2027",
+      "error": "missing about_subject or materiality"
+    },
+    {
+      "headline": "Meta Stock Rises as New Muse AI Agent Targets India's 500 Million WhatsApp Users",
+      "error": "missing about_subject or materiality"
+    },
+    {
+      "headline": "Meta loses High Court battle over Online Safety Act",
+      "error": "missing about_subject or materiality"
+    },
+    {
+      "headline": "Cramer’s Stop Trading: Amazon and Meta",
+      "error": "missing about_subject or materiality"
+    },
+    {
+      "headline": "Dow Futures Slip, S&P 500, Nasdaq Futures Climb Overnight After Winning Week On Wall Street — ANT, META, GOOGL, AMZN Stocks In Focus",
+      "error": "missing about_subject or materiality"
+    },
+    {
+      "headline": "500 Million Reasons to Buy Meta Platforms Stock Today",
+      "error": "missing about_subject or materiality"
+    },
+    {
+      "headline": "Meta’s 2027 Plan Is to Train a Model “in the Same Class as Today’s Leaders.” Meta’s Capex Isn’t Done",
+      "error": "missing about_subject or materiality"
+    },
+    {
+      "headline": "The EU Fined TikTok a Record $2 Billion Over Infinite Scroll. That’s a Warning for Meta",
+      "error": "missing about_subject or materiality"
+    },
+    {
+      "headline": "3 AI Stocks Leading the Market Rebound (META, APP, ANET)",
+      "error": "missing about_subject or materiality"
+    },
+    {
+      "headline": "Meta Loses UK Court Fight Over 10% Revenue Penalty Rules",
+      "error": "missing about_subject or materiality"
+    },
+    {
+      "headline": "Social media romance scams cost Americans $298 million in 2025. WhatsApp just added a scam alert",
+      "error": "missing about_subject or materiality"
+    },
+    {
+      "headline": "Meta’s 2027 AI Plan Leaks in a Chris Cox Memo",
+      "error": "missing about_subject or materiality"
+    },
+    {
+      "headline": "‘The SaaS Apocalypse Was Real’: Joseph Carlson Dumps Salesforce, Intuit, Buys $186,000 Worth Of Meta",
+      "error": "missing about_subject or materiality"
+    },
+    {
+      "headline": "Return on Invested Capital “Moves to the Forefront” in 2027, per Eric Sheridan. Meta and Microsoft Have to Show It",
+      "error": "missing about_subject or materiality"
+    },
+    {
+      "headline": "Meta Quest Expands 3D Film Offerings Via NBCU Partnership",
+      "error": "missing about_subject or materiality"
+    },
+    {
+      "headline": "Meta's Alexandr Wang 'spices' things up with Dune-inspired Muse Video 2 launch",
+      "error": "missing about_subject or materiality"
+    },
+    {
+      "headline": "Market Chatter: Meta Platforms to Launch Enterprise Version of Muse Assistant in H1 2027",
+      "error": "missing about_subject or materiality"
+    },
+    {
+      "headline": "Cathie Wood Sells $1.4M in Nvidia Stock; Trims Meta, Palantir, and Amazon",
+      "error": "missing about_subject or materiality"
+    },
+    {
+      "headline": "Meta Has 55 Buy Ratings and Just One Sell, and It’s Up 10% in a Month. Here’s What Wall Street Expects",
+      "error": "missing about_subject or materiality"
+    },
+    {
+      "headline": "Meta Platforms Stocks Gain 3.4% as AI Spending Fears Ease",
+      "error": "missing about_subject or materiality"
+    },
+    {
+      "headline": "Mark Zuckerberg passes Larry Page to become the world’s third-richest person, worth $232.7 billion",
+      "error": "missing about_subject or materiality"
+    },
+    {
+      "headline": "Louisiana regulators greenlight 7 new Entergy gas plants for Meta",
+      "error": "missing about_subject or materiality"
+    },
+    {
+      "headline": "Is Meta's $875 Billion Off-Balance-Sheet Bill Alarming?",
+      "error": "missing about_subject or materiality"
+    },
+    {
+      "headline": "Cathie Wood Just Sold $8 Million of Meta. I’d Hold, but Its Spending Plan Is the Risk",
+      "error": "missing about_subject or materiality"
+    },
+    {
+      "headline": "Meta Met Its 2026 Data Center Capacity Target Early and Is Already Building for 2027. That’s Great News for Nvidia",
+      "error": "missing about_subject or materiality"
+    },
+    {
+      "headline": "Anthropic Overtakes Meta, TSMC and Broadcom Ahead of Nasdaq 100 Inclusion",
+      "error": "missing about_subject or materiality"
+    },
+    {
+      "headline": "Meta's AI Business Is Taking Shape. I'm Still Waiting For A Better Price",
+      "error": "missing about_subject or materiality"
+    },
+    {
+      "headline": "Meta Platforms CEO Mark Zuckerberg Posts on X \"Introducing Muse Video 2 and Muse Image 2. Major advances in longer and multi-turn generation and editing. Starting to roll out in Muse and the Meta API today\"",
+      "error": "missing about_subject or materiality"
+    },
+    {
+      "headline": "Meta (META) Approved a Stock With No Votes. Who Signed Off?",
+      "error": "missing about_subject or materiality"
+    },
+    {
+      "headline": "Opinion: A “Massive CapEx Cut” Would Spark AI’s Biggest Rally, per Scott Galloway. So Where Does That Leave Meta?",
+      "error": "missing about_subject or materiality"
+    },
+    {
+      "headline": "Following Lightbridge And Meta News Is Oklo (OKLO) Still Below Fair Value?",
+      "error": "missing about_subject or materiality"
+    },
+    {
+      "headline": "Miami Agency Raging Agency Helps Red Light Bed Maker Trifecta Light Close Its First High-Ticket Bed Sale from Meta Ads in Two and a Half Weeks",
+      "error": "missing about_subject or materiality"
+    },
+    {
+      "headline": "Meta’s Bonds Trade Like They’re “Two or Three Notches Lower,” per Marathon’s CEO. Its Capex Bill Is Why",
+      "error": "missing about_subject or materiality"
+    },
+    {
+      "headline": "Meta Will Use Muse Chats to Target Ads. Any Extra Ad ROI Is “Very, Very Valuable” for Meta",
+      "error": "missing about_subject or materiality"
+    },
+    {
+      "headline": "Opinion: “What YouTube Did to Netflix, Meta May Do to YouTube,” per Scott Galloway. That’s a Big Risk for Alphabet",
+      "error": "missing about_subject or materiality"
+    },
+    {
+      "headline": "Meta Power Deal Might Change The Case For Investing In Vistra (VST)",
+      "error": "missing about_subject or materiality"
+    },
+    {
+      "headline": "Cathie Wood Keeps Selling Nvidia, Ark Also Cuts Meta, Palantir, Amazon Stakes",
+      "error": "missing about_subject or materiality"
+    },
+    {
+      "headline": "Meta’s new AI video tool sends a signal to Meta stock investors",
+      "error": "missing about_subject or materiality"
+    },
+    {
+      "headline": "What Does Meta (META) Face From A New UK WhatsApp AI Probe?",
+      "error": "missing about_subject or materiality"
+    }
+  ]
+}

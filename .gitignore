@@ -81,6 +81,10 @@ notes.md
 img_*.jpg
 test/
 temp_states/
+temp_news_results/
+temp_quant_results/
 reports/
-INTERVIEW_PREP.md
-Notes
+prev_finnhub_new_filter/
+prev_prefilter_and_client-jevandpostfilter/
+prefiltered_jev_examples/
+prev_quant_functions/

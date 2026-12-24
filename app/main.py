@@ -1,7 +1,7 @@
 # app/cli.py
 import uuid, asyncio
 from app.api.routes.runner import run_agent_job_nostream
-from app.state.store import load_state
+from app.persistence.api import get_state
 
 async def main():
     state_id = str(uuid.uuid4())
@@ -9,8 +9,7 @@ async def main():
 
     await run_agent_job_nostream(state_id, query)
 
-    state = await load_state(state_id)
-    print(state.draft_report)
+    state = await get_state(state_id)
 
 if __name__ == "__main__":
     asyncio.run(main())
