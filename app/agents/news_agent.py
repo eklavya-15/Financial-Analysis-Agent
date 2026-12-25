@@ -1,6 +1,5 @@
 import asyncio
 from app.persistence.api import save_state
-from prev_finnhub_new_filter.finnub_news_filter import get_filtered_company_events
 from app.utils.news_filter.news_pipeline2 import run_pipeline
 from app.schemas.schema_state import AgentState
 from app.utils.llm import chat

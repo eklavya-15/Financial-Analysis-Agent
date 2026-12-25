@@ -48,3 +48,13 @@ Notes/
 # Fly
 fly.toml
 *.md
+
+test/
+temp_states/
+temp_news_results/
+temp_quant_results/
+reports/
+prev_finnhub_new_filter/
+prev_prefilter_and_client-jevandpostfilter/
+prefiltered_jev_examples/
+prev_quant_functions/

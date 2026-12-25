@@ -13,7 +13,7 @@ app = FastAPI()
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000", "http://localhost:8000", "http://localhost:8080", "https://www.finsight-ai.xyz"],
+    allow_origins=["http://localhost:3000", "http://localhost:8000", "http://localhost:8080", "https://www.finsight-ai.xyz", "http://localhost:8081", "https://financial-analysis-agent-frontend.vercel.app"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

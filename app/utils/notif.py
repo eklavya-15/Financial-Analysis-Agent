@@ -4,17 +4,22 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-USER_KEY = os.getenv("PUSHOVER_USER")
-APP_TOKEN = os.getenv("PUSHOVER_TOKEN")
+def notify(title: str, message: str) -> bool:
+    try:
+        response = requests.post(
+            "https://api.pushover.net/1/messages.json",
+            data={
+                "token": os.getenv("PUSHOVER_TOKEN"),
+                "user": os.getenv("PUSHOVER_USER"),
+                "title": title,
+                "message": message,
+            },
+            timeout=5,
+        )
 
-def notify(title: str, message: str):
-    requests.post(
-        "https://api.pushover.net/1/messages.json",
-        data={
-            "token": APP_TOKEN,
-            "user": USER_KEY,
-            "title": title,
-            "message": message,
-        },
-        timeout=10,
-    )
+        response.raise_for_status()
+        return True
+
+    except requests.exceptions.RequestException as exc:
+        # logger.warning("Pushover notification failed: %s", exc)
+        return False

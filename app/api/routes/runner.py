@@ -99,7 +99,7 @@ async def run_agent_job(state_id: str, query: str):
 
         # Notify me
         await queue.put({"type": "done", "message": "Job finished"})
-        summary_snippet = ""
+        summary_snippet = "Hello, your FinsightAI job has completed successfully. Please check the generated report for details."
         # try:
         #     if isinstance(generated_report, dict):
         #         summary_snippet = generated_report.get("summary", "")
